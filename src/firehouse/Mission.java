@@ -205,9 +205,9 @@ public final class Mission {
         Room storage = add(new Room("storage", "Storage Room", "a small room filled with ingredients and supplies, the air is thick with smoke."));
         Room walk_in = add(new Room("walk_in", "Walk-in", "The light is off and the walk-in is warm."));
         Room janitors_closet = add(new Room("janitors_closet", "Janitor's Closet", "Shelves of cleaning supplies rattle in the heat. The smell of bleach is strong."));
-        Room staff_hallway_east = add(new Room("staff_hallway_east", "Staff Hallway East", "The hallway is filled with smoke, the tiles are slick with grease."));
-        Room staff_hallway_west = add(new Room("staff_hallway_west", "Staff Hallway West", "The hallway is filled with smoke, the tiles are slick with grease."));
-        Room staff_hallway_middle = add(new Room("staff_hallway_middle", "Staff Hallway Middle", "The hallway is filled with smoke, the tiles are slick with grease."));
+        Room staff_hallway_east = add(new Room("staff_hallway_east", "Staff Hallway (East)", "The hallway is filled with smoke, the tiles are slick with grease."));
+        Room staff_hallway_west = add(new Room("staff_hallway_west", "Staff Hallway (West)", "The hallway is filled with smoke, the tiles are slick with grease."));
+        Room staff_hallway_middle = add(new Room("staff_hallway_middle", "Staff Hallway (Middle)", "The hallway is filled with smoke, the tiles are slick with grease."));
         Room break_room = add(new Room("break_room", "Break Room", "A small room with a table and chairs, the air is thick with smoke."));
         Room managers_office = add(new Room("managers_office", "Manager's Office", "The office is filled with smoke, the papers on the desk are smoldering."));
         Room staff_bathroom = add(new Room("staff_bathroom", "Staff Bathroom", "The bathroom is filled with smoke and heat. The mirror is cracked and the tiles are stained."));
@@ -244,24 +244,42 @@ public final class Mission {
         Room foyer = add(new Room("foyer", "Front Foyer", "Thick dark smoke curls down the main staircase. Leaking out of the open front door behind you."));
         Room living = add(new Room("living", "Living Room", "A couch smolders near the fireplace. Visibility is low."));
         Room kitchen = add(new Room("kitchen", "Kitchen", "Grease fire remnants hiss on the stove. Cabinets hang open."));
-        Room dining = add(new Room("dining", "Dining Room", "A collapsed table blocks part of the floor. The cieling creaks."));
-        Room hallUp = add(new Room("hall_up", "Upstairs Landing", "The floorboards creak under your boots. Smoke banks heavily near the ceiling."));
-        Room bedroom1 = add(new Room("bedroom1", "Master Bedroom", "The master bedroom of the house. The bed is on fire, smoke billowing."));
-        Room bedroom2 = add(new Room("bedroom2", "Kid's Bedroom", "Toys are scattered across the floor. A window is cracked open."));
-        Room bath = add(new Room("bath", "Upstairs Bathroom", "Steam and smoke mix in the small tiled room."));
-        Room garage = add(new Room("garage", "Attached Garage", "Fumes from paint cans and gasoline make the air sharp."));
+        Room diningwest = add(new Room("diningwest", "Dining Room (West)", "A collapsed table blocks part of the floor. The cieling creaks."));
+        Room diningeast = add(new Room("diningeast", "Dining Room (East)", "A collapsed table blocks part of the floor. The cieling creaks."));
+        Room utility = add(new Room("utility", "Utility Room", "The breaker is hissing and spitting sparks. The water heater is on fire."));
+        Room library = add(new Room("library", "Library", "Books are scattered across the floor. A window is cracked open."));
+        Room downstairsbath = add(new Room("downstairsbath", "Downstairs Bathroom", "Water drips from the faucet. The mirror is cracked."));
+        Room workroom = add(new Room("workroom", "Work Room", "Tools are scattered across the floor. The light fixture is hanging loose."));
+        Room upstairs = add(new Room("upstairs", "Upstairs Hallway", "The floorboards creak under your boots. Smoke banks heavily near the ceiling."));
+        Room upstairseast = add(new Room("upstairseast", "Upstairs Hallway (East)", "The floorboards creak under your boots. Smoke banks heavily near the ceiling."));
+        Room upstairssouth = add(new Room("upstairssouth", "Upstairs Hallway (South)", "The floorboards creak under your boots. Smoke banks heavily near the ceiling."));
+        Room attic = add(new Room("attic", "Attic", "The attic is filled with smoke and heat. The walls are damp and the floor is slippery."));
+        Room masterbath = add(new Room("masterbath", "Master Bathroom", "The mirror is cracked and the tiles are stained. The shower is on fire."));
+        Room masterbed = add(new Room("masterbed", "Master Bedroom", "The bed is on fire, smoke billowing from the flames."));
+        Room bedroom1 = add(new Room("bedroom1", "Twin Bedroom", "A large bedroom with two beds. Clothes are scattered across the floor."));
+        Room bedroom2 = add(new Room("bedroom2", "Child Bedroom", "A small bedroom with a single bed. Toys are scattered across the floor."));
+
 
         // Downstairs floor plan
+        linkBothWays(foyer, "north", diningwest);
         linkBothWays(foyer, "west", living);
-        linkBothWays(foyer, "east", dining);
-        linkBothWays(dining, "north", kitchen);
-        linkBothWays(kitchen, "east", garage);
-
+        linkBothWays(living, "north", kitchen);
+        linkBothWays(kitchen, "north", utility);
+        linkBothWays(kitchen, "east", diningwest);
+        linkBothWays(diningwest, "east", diningeast);
+        linkBothWays(diningeast, "north", library);
+        linkBothWays(diningeast, "east", downstairsbath);
+        linkBothWays(diningeast, "south", workroom);
+        linkBothWays(foyer, "east", upstairs);
+        
         // Upstairs floor plan
-        linkBothWays(foyer, "north", hallUp);
-        linkBothWays(hallUp, "west", bedroom1);
-        linkBothWays(hallUp, "east", bedroom2);
-        linkBothWays(hallUp, "north", bath);
+        linkBothWays(upstairs, "north", masterbath);
+        linkBothWays(upstairs, "west", masterbed);
+        linkBothWays(upstairs, "east", upstairseast);
+        linkBothWays(upstairs, "south", upstairssouth);
+        linkBothWays(upstairseast, "north", bedroom1);
+        linkBothWays(upstairseast, "east", attic);
+        linkBothWays(upstairssouth, "east", bedroom2);
 
         current = foyer;
     }
