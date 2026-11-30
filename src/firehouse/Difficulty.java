@@ -1,7 +1,7 @@
 package firehouse;
 
 public enum Difficulty {
-    EASY("Easy", 60, 20, 2),
+    EASY("Easy", 1000, 30, 2),
     NORMAL("Normal", 45, 15, 3),
     HARD("Hard", 30, 10, 4);
 

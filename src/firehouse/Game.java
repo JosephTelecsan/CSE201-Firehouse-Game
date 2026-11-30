@@ -75,8 +75,15 @@ public final class Game {
         boolean embarked = runFirehouse(difficulty, timer);
         if (embarked && !timer.isExpired()) {
         	runMission(difficulty, timer);
+        }
+        if (embarked && !timer.isExpired()) {
         	runMission(difficulty, timer);
+        }
+        if (embarked && !timer.isExpired()) {
         	runMission(difficulty, timer);
+        }
+        if (embarked && !timer.isExpired()) {
+        	runEndFireStation(difficulty, timer);
         }
     }
     
@@ -367,12 +374,110 @@ public final class Game {
     }
 
     private void printFirehouseHelp(Difficulty difficulty, ShiftTimer timer, Inventory inventory) {
-        text.println("Commands: look, go <direction>, take <gear>, inventory, embark, help, quit");
+        text.println("Commands: look, go <direction>, take <gear>, inventory, embark, help, quit, douse");
         text.println("Directions: north, south, east, west");
         text.println("Gear needed: turnout suit, crowbar, ladder, keys");
         text.println("Inventory: " + inventory.summary());
         text.println("Still need: " + inventory.missingSummary());
         text.println("Difficulty: " + difficulty.label());
         text.println("Time remaining: " + timer.remainingMinutes() + " min");
+    }
+private void runEndFireStation(Difficulty difficulty, ShiftTimer timer) {
+        EndFireStation station = new EndFireStation();
+        String entranceId = station.current().id(); // "bay"
+
+        text.println("");
+        text.println("The station is ablaze! Douse every room before you can leave.");
+        lookEndStation(station);
+
+        while (!timer.isExpired()) {
+            String command = text.readCommand("> ");
+            if (command.isEmpty()) {
+                continue;
+            }
+            timer.spendCommand();
+            if (timer.isExpired()) {
+                text.println("Shift failed. Time ran out.");
+                return;
+            }
+
+            if (command.equals("help")) {
+                text.println("Commands: look, go <direction>, douse, leave, help, quit");
+                text.println("Rooms still on fire: " + station.burningRoomCount());
+                text.println("Time remaining: " + timer.remainingMinutes() + " min");
+                continue;
+            }
+            if (command.equals("quit") || command.equals("exit")) {
+                text.println("You left the shift.");
+                return;
+            }
+            if (command.equals("look") || command.equals("l")) {
+                lookEndStation(station);
+                continue;
+            }
+            if (command.startsWith("go ") || command.startsWith("move ")) {
+                moveEndStation(station, command.substring(command.indexOf(' ') + 1).trim());
+                continue;
+            }
+            if (normalizeDirection(command) != null) {
+                moveEndStation(station, command);
+                continue;
+            }
+            if (command.equals("douse")) {
+                if (station.douseCurrentRoom()) {
+                    int remaining = station.burningRoomCount();
+                    text.println("You doused the flames in " + station.current().name() + ".");
+                    if (remaining == 0) {
+                        text.println("Every room is doused! Head back to the entrance and type leave.");
+                    } else {
+                        text.println(remaining + " room(s) still on fire.");
+                    }
+                } else {
+                    text.println(station.current().name() + " is already doused.");
+                }
+                continue;
+            }
+            if (command.equals("leave")) {
+                if (!station.current().id().equals(entranceId)) {
+                    text.println("Return to the entrance before leaving.");
+                } else if (!station.allRoomsDoused()) {
+                    text.println("You cannot leave yet, there are still "
+                            + station.burningRoomCount() + " room(s) on fire!");
+                } else {
+                    text.println("All rooms doused and you made it out with "
+                            + timer.remainingMinutes() + " shift min remaining!");
+                    return;
+                }
+                continue;
+            }
+
+            text.println("Unknown command. Type help for options.");
+        }
+    }
+
+    private void lookEndStation(EndFireStation station) {
+        Room room = station.current();
+        text.println(room.name() + (room.isOnFire() ? " [ON FIRE]" : " [DOUSED]"));
+        text.println(room.description());
+
+        StringBuilder exits = new StringBuilder("Exits: ");
+        boolean firstExit = true;
+        for (String direction : room.exits().keySet()) {
+            if (!firstExit) {
+                exits.append(", ");
+            }
+            exits.append(direction);
+            firstExit = false;
+        }
+        text.println(exits.toString());
+    }
+
+    private void moveEndStation(EndFireStation station, String rawDirection) {
+        String direction = normalizeDirection(rawDirection);
+        if (direction == null || !station.go(direction)) {
+            text.println("You cannot go that way.");
+            return;
+        }
+        lookEndStation(station);
     }
 }

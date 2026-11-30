@@ -47,6 +47,7 @@ public final class Mission {
                 buildDiner();
                 break;
             case 5:
+            default:
                 this.layoutName = "Grafton Drive";
                 buildGrafton();
                 break;
@@ -58,8 +59,8 @@ public final class Mission {
     // Building out the 5 house layouts
 
     private void buildTanglewood() {
-        Room right_foyer = add(new Room("east_foyer", "Front Foyer", "Thick dark smoke is pouring out of the open front door behind you."));
-        Room left_foyer = add(new Room("west_foyer", "Front Foyer", "As you get further from the door the smoke gets thicker."));
+        Room right_foyer = add(new Room("east_foyer", "Front Foyer (East)", "Thick dark smoke is pouring out of the open front door behind you."));
+        Room left_foyer = add(new Room("west_foyer", "Front Foyer (West)", "As you get further from the door the smoke gets thicker."));
         Room living_room = add(new Room("living_room", "Living Room", "The smoke is thicker here, your vission narrows."));
         Room dining_room = add(new Room("dining_room", "Dining Room", "A collapsed table blocks part of the floor. The cieling creaks."));
         Room kitchen = add(new Room("kitchen", "Kitchen", "Grease fire remnants hiss on the stove. Cabinets hang open."));
@@ -102,8 +103,8 @@ public final class Mission {
         Room studio = add(new Room("studio", "Studio", "The room is filled with smoke and the sound of crackling flames."));
         Room master_bedroom = add(new Room("master_bedroom", "Master Bedroom", "The master bedroom of the house. The bed is on fire, dark smoke billowing from the flames."));
         Room bathroom = add(new Room("bathroom", "Bathroom", "The toilet seat has begun to melt; hanging on the wall are burning towels."));
-        Room south_hallway = add(new Room("hallway_south", "South Hallway", "A long, smoke-filled hallway connecting the rooms."));
-        Room north_hallway = add(new Room("hallway_north", "North Hallway", "You travel further down the hallway, the smoke is thicker here."));
+        Room hallway_south = add(new Room("hallway_south", "South Hallway", "A long, smoke-filled hallway connecting the rooms."));
+        Room hallway_north = add(new Room("hallway_north", "North Hallway", "You travel further down the hallway, the smoke is thicker here."));
         Room basement_living_room = add(new Room("basement_living_room", "Basement Living Room", "The living room of the basement. There is less smoke down here."));
         Room basement_bar = add(new Room("basement_bar", "Basement Bar", "The bar area of the basement. Bottles of alcohol are spilt, feeding flames."));
         Room basement_utility = add(new Room("basement_utility", "Basement Utility Room", "The utility room of the basement. The water heater is on fire; sparks fly from the breaker"));
@@ -258,7 +259,7 @@ public final class Mission {
         Room masterbed = add(new Room("masterbed", "Master Bedroom", "The bed is on fire, smoke billowing from the flames."));
         Room bedroom1 = add(new Room("bedroom1", "Twin Bedroom", "A large bedroom with two beds. Clothes are scattered across the floor."));
         Room bedroom2 = add(new Room("bedroom2", "Child Bedroom", "A small bedroom with a single bed. Toys are scattered across the floor."));
-
+        Room staircase = add(new Room("staircase", "Staircase", "The staircase leading down to the first floor. The smoke is thick, you can hardly see."));
 
         // Downstairs floor plan
         linkBothWays(foyer, "north", diningwest);
@@ -270,7 +271,8 @@ public final class Mission {
         linkBothWays(diningeast, "north", library);
         linkBothWays(diningeast, "east", downstairsbath);
         linkBothWays(diningeast, "south", workroom);
-        linkBothWays(foyer, "east", upstairs);
+        linkBothWays(foyer, "east", staircase);
+        linkBothWays(staircase, "east", upstairssouth);
         
         // Upstairs floor plan
         linkBothWays(upstairs, "north", masterbath);
@@ -283,7 +285,6 @@ public final class Mission {
 
         current = foyer;
     }
-
 
     // Random person placement
     
