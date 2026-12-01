@@ -1,0 +1,1334 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Firehouse - Twine Archive</title>
+</head>
+<body>
+<!-- UUID://A7C4E2B1-9F33-4D8A-B201-8F0E1A2B3C4D// --><tw-storydata name="Firehouse" startnode="2" creator="Tweego" creator-version="2.1.1+81d1d71" ifid="A7C4E2B1-9F33-4D8A-B201-8F0E1A2B3C4D" zoom="1" format="SugarCube" format-version="2.30.0" options="" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Bebas+Neue&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+
+/* SugarCube chrome */
+#ui-bar,
+#ui-bar-body,
+#ui-bar-tray,
+#ui-bar-history {
+  display: none !important;
+}
+
+#story {
+  margin: 0 !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+#passages {
+  margin: 0;
+  padding: 0;
+}
+
+.passage {
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #140f0c;
+  --bg-panel: #1d1612;
+  --bg-panel-2: #261c16;
+  --ink: #f3e6d8;
+  --muted: #b8a090;
+  --ember: #e85d04;
+  --ember-hot: #ff7b29;
+  --ash: #3a2c24;
+  --ok: #9bcc7a;
+  --danger: #ff6b5a;
+  --line: rgba(243, 230, 216, 0.12);
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --font-body: "Source Serif 4", Georgia, serif;
+  --font-ui: "Barlow", "Trebuchet MS", sans-serif;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(232, 93, 4, 0.18), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(255, 123, 41, 0.08), transparent 40%),
+    linear-gradient(180deg, #1a120e 0%, var(--bg) 40%, #0d0a08 100%);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+.shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.25rem 0 1rem;
+  display: grid;
+  grid-template-columns: 1.35fr 0.9fr;
+  gap: 1rem;
+}
+
+.shell .topbar {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0.08em;
+  color: var(--ember-hot);
+  text-transform: uppercase;
+}
+
+.status {
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-align: right;
+}
+
+@media (max-width: 860px) {
+  .shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel {
+  background: linear-gradient(180deg, var(--bg-panel-2), var(--bg-panel));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 4px;
+}
+
+.passage-panel {
+  padding: 1.35rem 1.4rem 1.1rem;
+  min-height: 22rem;
+}
+
+.passage-panel h1,
+.passage-panel h2 {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  margin: 0 0 0.65rem;
+  line-height: 1;
+}
+
+.passage-panel h1 {
+  font-size: clamp(3rem, 8vw, 4.5rem);
+  color: var(--ember-hot);
+}
+
+.passage-panel h2 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+}
+
+.eyebrow,
+.phase-tag {
+  font-family: var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  color: var(--ember);
+  margin: 0 0 0.5rem;
+}
+
+.lede {
+  font-size: 1.15rem;
+  color: var(--muted);
+  max-width: 36rem;
+}
+
+.passage-panel p,
+.passage-panel li {
+  line-height: 1.55;
+}
+
+.alert {
+  color: var(--ember-hot);
+  font-weight: 600;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.doors {
+  color: var(--muted);
+  font-family: var(--font-ui);
+}
+
+.score {
+  font-size: 1.4rem;
+  color: var(--ember-hot);
+}
+
+.banner {
+  color: var(--ok);
+  font-family: var(--font-ui);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.score-list {
+  list-style: none;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 1.1rem;
+}
+
+.score-list li {
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.event-log {
+  min-height: 1.4rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-ui);
+  color: var(--ember-hot);
+}
+
+.map-panel {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.map-panel h2 {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.85rem;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.3rem;
+  vertical-align: -0.05rem;
+  border: 1px solid var(--line);
+}
+
+.swatch.here { background: var(--ember); }
+.swatch.seen { background: #5a4336; }
+.swatch.fire { background: #ff3b1f; }
+.swatch.victim { box-shadow: inset 0 0 0 2px #ffe566; background: #5a4336; }
+.swatch.loot { background: #d4a017; }
+
+.map-frame,
+.map-empty {
+  flex: 1;
+}
+
+.map-frame {
+  overflow: auto;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 18px 18px;
+  background-color: #120d0a;
+  border: 1px solid var(--line);
+  padding: 0.75rem;
+  min-height: 16rem;
+}
+
+.map-empty {
+  color: var(--muted);
+  font-family: var(--font-ui);
+  margin: 2rem 0;
+  text-align: center;
+}
+
+.map-grid {
+  display: grid;
+  gap: 0.35rem;
+  width: max-content;
+  margin: 0 auto;
+}
+
+.map-cell {
+  width: 4.6rem;
+  min-height: 3.1rem;
+  padding: 0.35rem;
+  border: 1px solid #4a3428;
+  background: #2a1f19;
+  color: #cbb4a2;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  line-height: 1.15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.map-cell.empty {
+  background: transparent;
+  border-color: transparent;
+}
+
+.map-cell.seen {
+  background: #3a2a22;
+  color: var(--ink);
+}
+
+.map-cell.here {
+  background: linear-gradient(180deg, #ff8a3d, #e85d04);
+  color: #1a0f0a;
+  border-color: #ffd0a8;
+  font-weight: 700;
+  box-shadow: 0 0 0 1px rgba(255, 180, 100, 0.45);
+}
+
+.map-cell.fire:not(.here) {
+  background: #5a1c12;
+  border-color: #ff5136;
+  color: #ffc2b5;
+}
+
+.map-cell.victim:not(.here) {
+  outline: 2px solid #ffe566;
+  outline-offset: -3px;
+}
+
+.map-cell.loot:not(.here) {
+  border-color: #d4a017;
+}
+
+.map-cell.entrance:not(.here) {
+  border-style: dashed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+/* Twine/SugarCube links styled as command buttons */
+.actions a,
+.actions .link-internal {
+  appearance: none;
+  display: inline-block;
+  text-decoration: none !important;
+  border: 1px solid #6b4532;
+  background: #2b1d16;
+  color: var(--ink) !important;
+  cursor: pointer;
+  font-family: var(--font-ui);
+  font-size: 0.95rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 2px;
+  transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+
+.actions a:hover,
+.actions .link-internal:hover {
+  transform: translateY(-1px);
+  background: #3b281e;
+  border-color: var(--ember);
+  color: #ffd7b8 !important;
+}
+
+.footer-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: #7d675a;
+}
+
+</style><script role="script" id="twine-user-script" type="text/twine-javascript">/* twine-user-script #1: "01-maps.js" */
+/* Layout definitions ported from the Java game. Loaded as Twine/SugarCube story JavaScript. */
+setup.Maps = (() => {
+  const OPP = { north: "south", south: "north", east: "west", west: "east" };
+
+  function room(id, name, description, extras = {}) {
+    return { id, name, description, exits: {}, gear: [], people: 0, onFire: false, ...extras };
+  }
+
+  function link(rooms, a, dir, b) {
+    rooms[a].exits[dir] = b;
+    rooms[b].exits[OPP[dir]] = a;
+  }
+
+  function fireStation() {
+    const rooms = {
+      bay: room("bay", "Apparatus Bay", "The truck bay. Hoses hang on the wall. The engine waits with its doors shut.", { gear: ["ladder"] }),
+      locker: room("locker", "Locker Room", "Rows of lockers and a bench. Turnout gear usually lives here.", { gear: ["turnout suit"] }),
+      office: room("office", "Duty Office", "A cluttered desk, a radio, and a key rack by the door.", { gear: ["keys"] }),
+      supply: room("supply", "Supply Closet", "Shelves of tools, nozzles, and spare fittings.", { gear: ["crowbar"] }),
+      kitchen: room("kitchen", "Kitchen", "A small kitchen off the bay. Coffee is still warm on the counter."),
+    };
+    link(rooms, "bay", "north", "locker");
+    link(rooms, "bay", "east", "office");
+    link(rooms, "bay", "west", "supply");
+    link(rooms, "bay", "south", "kitchen");
+    return { name: "Fire Station", rooms, start: "bay", entrance: "bay" };
+  }
+
+  function endStation() {
+    const ids = [
+      ["bay", "Apparatus Bay", "The truck bay. Hoses hang on the wall, smoldering. Sirens wail."],
+      ["locker", "Locker Room", "Rows of lockers and a bench. The smoke is thick, the air is hot and heavy."],
+      ["office", "Duty Office", "A cluttered desk, a radio, and a key rack are smoldering by the door."],
+      ["supply", "Supply Closet", "Smoke billows from shelves of tools, nozzles, and spare fittings."],
+      ["kitchen", "Kitchen", "A small kitchen off the bay. The tables are covered in ash."],
+      ["bathroom", "Bathroom", "A small bathroom with a sink and toilet. The mirror is cracked and the tiles are stained."],
+      ["hallwayeast", "East Hallway", "A long hallway with doors on either side. The smoke is thick."],
+      ["hallwaywest", "West Hallway", "A long hallway with doors on either side. The smoke is thick."],
+      ["meeting", "Meeting Room", "A large room with a long table and chairs. Smoke fills the room."],
+      ["reception", "Reception", "A small reception area with a desk and chairs. The light is flickering."],
+      ["showers", "Showers", "A row of showers with a bench. The floor is wet and slippery."],
+      ["laundry", "Laundry Room", "A small room with a washer and dryer. The smell of smoke is strong."],
+      ["living", "Living Quarters", "A small living area with a couch and TV. The TV is playing static."],
+      ["sleeping", "Sleeping Quarters", "A small sleeping area with bunk beds. The smoke is thick."],
+    ];
+    const rooms = {};
+    for (const [id, name, description] of ids) {
+      rooms[id] = room(id, name, description, { onFire: true });
+    }
+    link(rooms, "bay", "north", "locker");
+    link(rooms, "bay", "east", "office");
+    link(rooms, "bay", "west", "supply");
+    link(rooms, "bay", "south", "kitchen");
+    link(rooms, "supply", "north", "hallwaywest");
+    link(rooms, "hallwaywest", "east", "hallwayeast");
+    link(rooms, "hallwaywest", "north", "bathroom");
+    link(rooms, "bathroom", "west", "showers");
+    link(rooms, "hallwaywest", "west", "laundry");
+    link(rooms, "hallwayeast", "east", "meeting");
+    link(rooms, "meeting", "east", "reception");
+    link(rooms, "hallwayeast", "north", "living");
+    link(rooms, "living", "east", "sleeping");
+    return { name: "Burning Firehouse", rooms, start: "bay", entrance: "bay" };
+  }
+
+  function tanglewood() {
+    const rooms = {
+      east_foyer: room("east_foyer", "Front Foyer (East)", "Thick dark smoke is pouring out of the open front door behind you."),
+      west_foyer: room("west_foyer", "Front Foyer (West)", "As you get further from the door the smoke gets thicker."),
+      living_room: room("living_room", "Living Room", "The smoke is thicker here, your vision narrows."),
+      dining_room: room("dining_room", "Dining Room", "A collapsed table blocks part of the floor. The ceiling creaks."),
+      kitchen: room("kitchen", "Kitchen", "Grease fire remnants hiss on the stove. Cabinets hang open."),
+      utility_room: room("utility_room", "Utility Room", "You can hear the car alarm blaring from the garage in front of you."),
+      stairs: room("stairs", "Stairs", "You can't see the bottom of the staircase through the smoke."),
+      garage: room("garage", "Garage", "The car alarm is blaring, cans of spray paint burn in the corner."),
+      hobby_room: room("hobby_room", "Hobby Room", "A computer monitor on the desk is melting from the heat."),
+      main_bathroom: room("main_bathroom", "Main Bathroom", "The toilet seat has begun to melt; towels burn on the wall."),
+      nancys_room: room("nancys_room", "Nancy's Room", "There's a doll in the corner. Strangely, it seems okay."),
+      master_bedroom: room("master_bedroom", "Master Bedroom", "The bed is on fire, dark smoke billowing from the flames."),
+      ensuite: room("ensuite", "En Suite Bathroom", "Smoke from the bed pours into the bathroom."),
+      basement: room("basement", "Basement", "The breaker at the bottom of the stairs sends sparks everywhere."),
+    };
+    link(rooms, "east_foyer", "west", "west_foyer");
+    link(rooms, "west_foyer", "south", "hobby_room");
+    link(rooms, "west_foyer", "west", "main_bathroom");
+    link(rooms, "west_foyer", "north", "nancys_room");
+    link(rooms, "east_foyer", "north", "living_room");
+    link(rooms, "living_room", "west", "master_bedroom");
+    link(rooms, "master_bedroom", "north", "ensuite");
+    link(rooms, "living_room", "east", "stairs");
+    link(rooms, "stairs", "north", "basement");
+    link(rooms, "stairs", "east", "dining_room");
+    link(rooms, "dining_room", "south", "kitchen");
+    link(rooms, "stairs", "south", "utility_room");
+    link(rooms, "utility_room", "south", "garage");
+    return { name: "6 Tanglewood Drive", rooms, start: "east_foyer", entrance: "east_foyer" };
+  }
+
+  function willow() {
+    const rooms = {
+      living_room: room("living_room", "Living Room", "Smoke pours out of the open door behind you; a couch burns ahead."),
+      gym: room("gym", "Gym", "The smoke is thick. The treadmill is on fire."),
+      kitchen: room("kitchen", "Kitchen", "Grease fire remnants hiss on the stove. Cabinets hang open."),
+      studio: room("studio", "Studio", "The room is filled with smoke and crackling flames."),
+      master_bedroom: room("master_bedroom", "Master Bedroom", "The bed is on fire, dark smoke billowing."),
+      bathroom: room("bathroom", "Bathroom", "The toilet seat has begun to melt; towels burn on the wall."),
+      hallway_south: room("hallway_south", "South Hallway", "A long, smoke-filled hallway."),
+      hallway_north: room("hallway_north", "North Hallway", "Further down the hallway, the smoke thickens."),
+      basement_living_room: room("basement_living_room", "Basement Living Room", "There is less smoke down here."),
+      basement_bar: room("basement_bar", "Basement Bar", "Spilled bottles feed the flames."),
+      basement_utility: room("basement_utility", "Basement Utility Room", "The water heater is on fire; sparks fly from the breaker."),
+      stairs: room("stairs", "Stairs", "Stairs down to the basement. The smoke is thick."),
+    };
+    link(rooms, "living_room", "north", "kitchen");
+    link(rooms, "kitchen", "west", "gym");
+    link(rooms, "kitchen", "north", "hallway_south");
+    link(rooms, "hallway_south", "east", "bathroom");
+    link(rooms, "hallway_south", "west", "stairs");
+    link(rooms, "hallway_south", "north", "hallway_north");
+    link(rooms, "hallway_north", "east", "studio");
+    link(rooms, "hallway_north", "west", "master_bedroom");
+    link(rooms, "basement_living_room", "north", "stairs");
+    link(rooms, "stairs", "west", "basement_utility");
+    link(rooms, "basement_living_room", "east", "basement_bar");
+    link(rooms, "basement_bar", "north", "basement_utility");
+    return { name: "13 Willow Street", rooms, start: "living_room", entrance: "living_room" };
+  }
+
+  function edgefield() {
+    const rooms = {
+      hallway_south: room("hallway_south", "Southern Hallway", "Smoke pours from the open door behind you."),
+      hallway_mid: room("hallway_mid", "Central Hallway", "The further you move, the more smoke fills the air."),
+      hallway_north: room("hallway_north", "Northern Hallway", "The window is covered in soot."),
+      dining_room: room("dining_room", "Dining Room", "The long table has collapsed. The ceiling creaks."),
+      kitchen: room("kitchen", "Kitchen", "Grease fire remnants hiss on the stove."),
+      living_room: room("living_room", "Living Room", "The couch is on fire."),
+      attic: room("attic", "Attic", "Stifling heat traps smoke under the pitched roof."),
+      stairs_down: room("stairs_down", "Downstairs Stairs", "Stairs to the basement vanish into smoke."),
+      basement: room("basement", "Basement", "Cooler air lingers near the floor."),
+      garage: room("garage", "Garage", "The smell of burning gasoline fills your mask."),
+      utility: room("utility", "Utility Room", "Water heater and electrical panel in thick smoke."),
+      bathroom: room("bathroom", "Bathroom", "The mirror is cracked and the tiles are stained."),
+      back_room: room("back_room", "Back Room", "No smoke here, but the heat is intense."),
+    };
+    link(rooms, "hallway_south", "north", "hallway_mid");
+    link(rooms, "hallway_south", "west", "living_room");
+    link(rooms, "hallway_mid", "north", "hallway_north");
+    link(rooms, "hallway_mid", "west", "kitchen");
+    link(rooms, "kitchen", "west", "utility");
+    link(rooms, "kitchen", "north", "bathroom");
+    link(rooms, "hallway_north", "east", "dining_room");
+    link(rooms, "dining_room", "south", "garage");
+    link(rooms, "hallway_north", "north", "attic");
+    link(rooms, "hallway_mid", "east", "stairs_down");
+    link(rooms, "stairs_down", "south", "basement");
+    link(rooms, "basement", "west", "back_room");
+    return { name: "42 Edgefield Road", rooms, start: "hallway_south", entrance: "hallway_south" };
+  }
+
+  function ridgeview() {
+    const rooms = {
+      foyer: room("foyer", "Foyer", "A tight entryway. Alarm sirens wail overhead."),
+      dining_room: room("dining_room", "Dining Room", "The table is on fire. The ceiling creaks."),
+      kitchen: room("kitchen", "Kitchen", "Grease fire remnants hiss on the stove."),
+      living_room: room("living_room", "Living Room", "The couch is on fire."),
+      basement: room("basement", "Basement", "Damp walls. Slippery floor. Heavy smoke."),
+      master_bedroom: room("master_bedroom", "Master Bedroom", "The bed is on fire, smoke billowing."),
+      walkin: room("walkin", "Walk-In Closet", "Racks of clothes smolder in the cramped space."),
+      back_room: room("back_room", "Back Room", "Thick smoke and intense heat."),
+      garage: room("garage", "Garage", "Cars burn in the smoke."),
+      bathroom: room("bathroom", "Bathroom", "Cracked mirror, stained tiles."),
+      utility: room("utility", "Utility Closet", "The water heater hisses in the dark."),
+      hallway: room("hallway", "Hallway", "A long hallway. The floor creaks under your boots."),
+    };
+    link(rooms, "foyer", "east", "kitchen");
+    link(rooms, "kitchen", "east", "master_bedroom");
+    link(rooms, "master_bedroom", "south", "walkin");
+    link(rooms, "walkin", "south", "back_room");
+    link(rooms, "dining_room", "north", "basement");
+    link(rooms, "foyer", "west", "dining_room");
+    link(rooms, "dining_room", "south", "living_room");
+    link(rooms, "dining_room", "west", "hallway");
+    link(rooms, "hallway", "north", "bathroom");
+    link(rooms, "hallway", "south", "utility");
+    link(rooms, "hallway", "west", "garage");
+    return { name: "10 Ridgeview Court", rooms, start: "foyer", entrance: "foyer" };
+  }
+
+  function diner() {
+    const rooms = {
+      foyer: room("foyer", "Foyer", "Thick dark smoke curls from within the kitchen."),
+      dining_area: room("dining_area", "Dining Area", "Greasy tiles. Red seats burning."),
+      kitchen: room("kitchen", "Kitchen", "Fire roars from the industrial oven."),
+      counter_area: room("counter_area", "Counter Area", "Half-eaten dishes and spilled drinks."),
+      storage: room("storage", "Storage Room", "Ingredients and supplies in thick smoke."),
+      walk_in: room("walk_in", "Walk-in", "The light is off and the walk-in is warm."),
+      janitors_closet: room("janitors_closet", "Janitor's Closet", "Cleaning supplies rattle in the heat."),
+      staff_hallway_east: room("staff_hallway_east", "Staff Hallway (East)", "Smoke and slick grease on the tiles."),
+      staff_hallway_west: room("staff_hallway_west", "Staff Hallway (West)", "Smoke and slick grease on the tiles."),
+      staff_hallway_middle: room("staff_hallway_middle", "Staff Hallway (Middle)", "Smoke and slick grease on the tiles."),
+      break_room: room("break_room", "Break Room", "A small room with a table and chairs."),
+      managers_office: room("managers_office", "Manager's Office", "Papers on the desk are smoldering."),
+      staff_bathroom: room("staff_bathroom", "Staff Bathroom", "Cracked mirror, stained tiles."),
+      hallway_south: room("hallway_south", "South Hallway", "A long hallway filled with smoke."),
+      hallway_north: room("hallway_north", "North Hallway", "A long hallway filled with smoke."),
+      womens_bathroom: room("womens_bathroom", "Women's Bathroom", "Cracked mirror, stained tiles."),
+      mens_bathroom: room("mens_bathroom", "Men's Bathroom", "Cracked mirror, stained tiles."),
+    };
+    link(rooms, "foyer", "north", "dining_area");
+    link(rooms, "dining_area", "east", "counter_area");
+    link(rooms, "dining_area", "north", "hallway_south");
+    link(rooms, "hallway_south", "north", "hallway_north");
+    link(rooms, "hallway_south", "south", "womens_bathroom");
+    link(rooms, "hallway_north", "east", "mens_bathroom");
+    link(rooms, "hallway_south", "east", "staff_hallway_west");
+    link(rooms, "counter_area", "north", "kitchen");
+    link(rooms, "kitchen", "north", "storage");
+    link(rooms, "storage", "east", "walk_in");
+    link(rooms, "kitchen", "west", "staff_hallway_east");
+    link(rooms, "staff_hallway_east", "west", "staff_hallway_middle");
+    link(rooms, "staff_hallway_middle", "west", "staff_hallway_west");
+    link(rooms, "staff_hallway_middle", "north", "break_room");
+    link(rooms, "staff_hallway_east", "north", "managers_office");
+    link(rooms, "staff_hallway_west", "north", "staff_bathroom");
+    link(rooms, "staff_hallway_west", "south", "janitors_closet");
+    return { name: "Nell's Diner", rooms, start: "foyer", entrance: "foyer" };
+  }
+
+  function grafton() {
+    const rooms = {
+      foyer: room("foyer", "Front Foyer", "Thick dark smoke curls down the main staircase."),
+      living: room("living", "Living Room", "A couch smolders near the fireplace."),
+      kitchen: room("kitchen", "Kitchen", "Grease fire remnants hiss on the stove."),
+      diningwest: room("diningwest", "Dining Room (West)", "A collapsed table blocks part of the floor."),
+      diningeast: room("diningeast", "Dining Room (East)", "A collapsed table blocks part of the floor."),
+      utility: room("utility", "Utility Room", "The breaker hisses. The water heater is on fire."),
+      library: room("library", "Library", "Books scattered. A window cracked open."),
+      downstairsbath: room("downstairsbath", "Downstairs Bathroom", "Water drips. The mirror is cracked."),
+      workroom: room("workroom", "Work Room", "Tools scattered. Light fixture hanging loose."),
+      upstairs: room("upstairs", "Upstairs Hallway", "Floorboards creak. Smoke banks near the ceiling."),
+      upstairseast: room("upstairseast", "Upstairs Hallway (East)", "Floorboards creak. Smoke banks near the ceiling."),
+      upstairssouth: room("upstairssouth", "Upstairs Hallway (South)", "Floorboards creak. Smoke banks near the ceiling."),
+      attic: room("attic", "Attic", "Smoke and heat under the pitched roof."),
+      masterbath: room("masterbath", "Master Bathroom", "The shower is on fire."),
+      masterbed: room("masterbed", "Master Bedroom", "The bed is on fire, smoke billowing."),
+      bedroom1: room("bedroom1", "Twin Bedroom", "Two beds. Clothes across the floor."),
+      bedroom2: room("bedroom2", "Child Bedroom", "A single bed. Toys across the floor."),
+      staircase: room("staircase", "Staircase", "Stairs vanish into thick smoke."),
+    };
+    link(rooms, "foyer", "north", "diningwest");
+    link(rooms, "foyer", "west", "living");
+    link(rooms, "living", "north", "kitchen");
+    link(rooms, "kitchen", "north", "utility");
+    link(rooms, "kitchen", "east", "diningwest");
+    link(rooms, "diningwest", "east", "diningeast");
+    link(rooms, "diningeast", "north", "library");
+    link(rooms, "diningeast", "east", "downstairsbath");
+    link(rooms, "diningeast", "south", "workroom");
+    link(rooms, "foyer", "east", "staircase");
+    link(rooms, "staircase", "east", "upstairssouth");
+    link(rooms, "upstairs", "north", "masterbath");
+    link(rooms, "upstairs", "west", "masterbed");
+    link(rooms, "upstairs", "east", "upstairseast");
+    link(rooms, "upstairs", "south", "upstairssouth");
+    link(rooms, "upstairseast", "north", "bedroom1");
+    link(rooms, "upstairseast", "east", "attic");
+    link(rooms, "upstairssouth", "east", "bedroom2");
+    return { name: "Grafton Drive", rooms, start: "foyer", entrance: "foyer" };
+  }
+
+  const CALLS = [tanglewood, willow, edgefield, ridgeview, diner, grafton];
+
+  function cloneMap(factory) {
+    const raw = factory();
+    const rooms = {};
+    for (const [id, r] of Object.entries(raw.rooms)) {
+      rooms[id] = {
+        ...r,
+        exits: { ...r.exits },
+        gear: [...(r.gear || [])],
+      };
+    }
+    return { name: raw.name, rooms, start: raw.start, entrance: raw.entrance };
+  }
+
+  function randomCall(victimCount) {
+    const map = cloneMap(CALLS[Math.floor(Math.random() * CALLS.length)]);
+    const candidates = Object.keys(map.rooms).filter((id) => id !== map.entrance);
+    for (let i = 0; i < victimCount; i++) {
+      const id = candidates[Math.floor(Math.random() * candidates.length)];
+      map.rooms[id].people += 1;
+    }
+    return map;
+  }
+
+  return {
+    fireStation: () => cloneMap(fireStation),
+    endStation: () => cloneMap(endStation),
+    randomCall,
+    OPP,
+  };
+})();
+/* twine-user-script #2: "02-engine.js" */
+/* SugarCube game engine helpers for Firehouse. */
+(function () {
+  "use strict";
+
+  Config.passages.nobr = true;
+
+  function hideSugarCubeChrome() {
+    if (typeof UIBar !== "undefined" && UIBar.destroy) {
+      UIBar.destroy();
+    }
+  }
+  $(document).on(":storyready", hideSugarCubeChrome);
+  $(hideSugarCubeChrome);
+
+  setup.REQUIRED = ["turnout suit", "crowbar", "ladder", "keys"];
+  setup.DIFFICULTIES = {
+    easy: { label: "Easy", shift: 180, scene: 50, victims: 2 },
+    normal: { label: "Normal", shift: 150, scene: 40, victims: 3 },
+    hard: { label: "Hard", shift: 120, scene: 35, victims: 4 },
+  };
+  setup.SCORE_KEY = "firehouseHighScores";
+
+  setup.loadScores = function () {
+    try {
+      return JSON.parse(localStorage.getItem(setup.SCORE_KEY)) || { easy: -1, normal: -1, hard: -1 };
+    } catch (ex) {
+      return { easy: -1, normal: -1, hard: -1 };
+    }
+  };
+
+  setup.saveScore = function (key, score) {
+    var scores = setup.loadScores();
+    if (score > scores[key]) {
+      scores[key] = score;
+      localStorage.setItem(setup.SCORE_KEY, JSON.stringify(scores));
+      return true;
+    }
+    return false;
+  };
+
+  setup.room = function () {
+    return State.variables.map.rooms[State.variables.current];
+  };
+
+  setup.remainingPeople = function () {
+    var total = 0;
+    var rooms = State.variables.map.rooms;
+    Object.keys(rooms).forEach(function (id) {
+      total += rooms[id].people;
+    });
+    return total;
+  };
+
+  setup.burningCount = function () {
+    var total = 0;
+    var rooms = State.variables.map.rooms;
+    Object.keys(rooms).forEach(function (id) {
+      if (rooms[id].onFire) total += 1;
+    });
+    return total;
+  };
+
+  setup.hasAllGear = function () {
+    return setup.REQUIRED.every(function (item) {
+      return State.variables.inventory.includes(item);
+    });
+  };
+
+  setup.spend = function () {
+    State.variables.shiftLeft = Math.max(0, State.variables.shiftLeft - 1);
+    if (State.variables.phase === "mission") {
+      State.variables.sceneLeft = Math.max(0, State.variables.sceneLeft - 1);
+    }
+  };
+
+  setup.expired = function () {
+    return (
+      State.variables.shiftLeft <= 0 ||
+      (State.variables.phase === "mission" && State.variables.sceneLeft <= 0)
+    );
+  };
+
+  setup.beginShift = function (key) {
+    var diff = setup.DIFFICULTIES[key];
+    State.variables.difficultyKey = key;
+    State.variables.difficulty = diff;
+    State.variables.shiftLeft = diff.shift;
+    State.variables.sceneLeft = 0;
+    State.variables.inventory = [];
+    State.variables.phase = "gear";
+    State.variables.callIndex = 0;
+    State.variables.map = setup.Maps.fireStation();
+    State.variables.current = State.variables.map.start;
+    State.variables.visited = [State.variables.current];
+    State.variables.message = "Shift started. Find your gear before you embark.";
+    State.variables.showingHelp = false;
+    State.variables.resultTitle = "";
+    State.variables.resultBody = "";
+  };
+
+  setup.markVisited = function () {
+    if (!State.variables.visited.includes(State.variables.current)) {
+      State.variables.visited.push(State.variables.current);
+    }
+  };
+
+  setup.startMission = function () {
+    State.variables.phase = "mission";
+    State.variables.callIndex += 1;
+    State.variables.map = setup.Maps.randomCall(State.variables.difficulty.victims);
+    State.variables.current = State.variables.map.start;
+    State.variables.sceneLeft = State.variables.difficulty.scene;
+    State.variables.visited = [State.variables.current];
+    State.variables.showingHelp = false;
+    State.variables.message =
+      "Dispatch call " + State.variables.callIndex + "/3: " + State.variables.map.name;
+  };
+
+  setup.startEndStation = function () {
+    State.variables.phase = "end";
+    State.variables.map = setup.Maps.endStation();
+    State.variables.current = State.variables.map.start;
+    State.variables.visited = [State.variables.current];
+    State.variables.showingHelp = false;
+    State.variables.message =
+      "Radio: the firehouse is on fire! Douse every room, then leave from the bay.";
+  };
+
+  setup.failShift = function (reason) {
+    State.variables.phase = null;
+    State.variables.map = null;
+    State.variables.resultTitle = "Shift Failed";
+    State.variables.resultBody = reason;
+  };
+
+  setup.finishShift = function () {
+    var diff = State.variables.difficulty;
+    var used = diff.shift - State.variables.shiftLeft;
+    var score = Math.floor((100 * State.variables.shiftLeft) / diff.shift);
+    var isNew = setup.saveScore(State.variables.difficultyKey, score);
+    State.variables.phase = null;
+    State.variables.map = null;
+    State.variables.resultTitle = "Shift Finished";
+    State.variables.resultBody =
+      "Difficulty: " +
+      diff.label +
+      "<br>Minutes used: " +
+      used +
+      " / " +
+      diff.shift +
+      '<br><span class="score">Final score: ' +
+      score +
+      "%</span>" +
+      (isNew ? '<p class="banner">New high score!</p>' : "");
+  };
+
+  setup.afterActionPassage = function () {
+    if (setup.expired()) {
+      setup.failShift(
+        State.variables.phase === "mission" && State.variables.sceneLeft <= 0
+          ? "The fire overwhelmed the structure before you could finish."
+          : "Shift failed. Time ran out."
+      );
+      return "Result";
+    }
+    return "Play";
+  };
+
+  setup.go = function (dir) {
+    var next = setup.room().exits[dir];
+    if (!next) return "Play";
+    setup.spend();
+    State.variables.current = next;
+    setup.markVisited();
+    State.variables.message = "You move " + dir + ".";
+    return setup.afterActionPassage();
+  };
+
+  setup.takeGear = function (item) {
+    var room = setup.room();
+    var idx = room.gear.indexOf(item);
+    if (idx < 0) return "Play";
+    setup.spend();
+    room.gear.splice(idx, 1);
+    State.variables.inventory.push(item);
+    State.variables.message = "Taken: " + item + ".";
+    if (setup.hasAllGear()) {
+      State.variables.message += " Gear complete. Embark when you are ready.";
+    }
+    return setup.afterActionPassage();
+  };
+
+  setup.rescue = function () {
+    var room = setup.room();
+    if (room.people <= 0) return "Play";
+    setup.spend();
+    room.people -= 1;
+    var rescued = State.variables.difficulty.victims - setup.remainingPeople();
+    State.variables.message =
+      "You guided a person to safety! (" +
+      rescued +
+      "/" +
+      State.variables.difficulty.victims +
+      ")";
+    if (setup.remainingPeople() === 0) {
+      State.variables.message +=
+        " All people accounted for! Return to the entrance and leave.";
+    }
+    return setup.afterActionPassage();
+  };
+
+  setup.douse = function () {
+    var room = setup.room();
+    setup.spend();
+    if (!room.onFire) {
+      State.variables.message = room.name + " is already doused.";
+      return setup.afterActionPassage();
+    }
+    room.onFire = false;
+    var left = setup.burningCount();
+    State.variables.message =
+      left === 0
+        ? "Every room is doused! Head back to the entrance and leave."
+        : "You doused " + room.name + ". " + left + " room(s) still on fire.";
+    return setup.afterActionPassage();
+  };
+
+  setup.inventory = function () {
+    setup.spend();
+    State.variables.message =
+      "Inventory: " +
+      (State.variables.inventory.length
+        ? State.variables.inventory.join(", ")
+        : "empty");
+    return setup.afterActionPassage();
+  };
+
+  setup.embark = function () {
+    setup.spend();
+    if (!setup.hasAllGear()) {
+      var missing = setup.REQUIRED.filter(function (item) {
+        return !State.variables.inventory.includes(item);
+      });
+      State.variables.message = "You still need: " + missing.join(", ") + ".";
+      return setup.afterActionPassage();
+    }
+    State.variables.message = "All gear secured. Ready for shift dispatch.";
+    State.variables.callIndex = 0;
+    if (setup.expired()) {
+      setup.failShift("Shift failed. Time ran out.");
+      return "Result";
+    }
+    setup.startMission();
+    return "Play";
+  };
+
+  setup.leaveMission = function () {
+    setup.spend();
+    if (State.variables.current !== State.variables.map.entrance) {
+      State.variables.message = "You must return to the entrance before exiting.";
+      return setup.afterActionPassage();
+    }
+    if (setup.remainingPeople() > 0) {
+      State.variables.message =
+        "There are still " + setup.remainingPeople() + " people trapped inside!";
+      return setup.afterActionPassage();
+    }
+    State.variables.message =
+      "Mission complete! " + State.variables.difficulty.victims + " rescued.";
+    if (setup.expired()) {
+      setup.failShift("Shift failed. Time ran out.");
+      return "Result";
+    }
+    if (State.variables.callIndex >= 3) {
+      setup.startEndStation();
+    } else {
+      setup.startMission();
+    }
+    return "Play";
+  };
+
+  setup.leaveEnd = function () {
+    setup.spend();
+    if (State.variables.current !== State.variables.map.entrance) {
+      State.variables.message = "Return to the entrance before leaving.";
+      return setup.afterActionPassage();
+    }
+    if (setup.burningCount() > 0) {
+      State.variables.message =
+        "You cannot leave yet. " + setup.burningCount() + " room(s) still on fire!";
+      return setup.afterActionPassage();
+    }
+    if (setup.expired()) {
+      setup.failShift("Shift failed. Time ran out.");
+      return "Result";
+    }
+    setup.finishShift();
+    return "Result";
+  };
+
+  setup.abortShift = function () {
+    setup.spend();
+    setup.failShift("You left the shift.");
+    return "Result";
+  };
+
+  setup.showHelp = function () {
+    setup.spend();
+    if (setup.expired()) {
+      setup.failShift("Shift failed. Time ran out.");
+      return "Result";
+    }
+    State.variables.showingHelp = true;
+    return "Play";
+  };
+
+  setup.layoutPositions = function (map) {
+    var deltas = {
+      north: { x: 0, y: -1 },
+      south: { x: 0, y: 1 },
+      east: { x: 1, y: 0 },
+      west: { x: -1, y: 0 },
+    };
+    var pos = {};
+    var taken = {};
+    var key = function (x, y) {
+      return x + "," + y;
+    };
+    pos[map.start] = { x: 0, y: 0 };
+    taken[key(0, 0)] = true;
+    var q = [map.start];
+    while (q.length) {
+      var id = q.shift();
+      var room = map.rooms[id];
+      Object.keys(room.exits).forEach(function (dir) {
+        var next = room.exits[dir];
+        if (pos[next]) return;
+        var x = pos[id].x + deltas[dir].x;
+        var y = pos[id].y + deltas[dir].y;
+        var guard = 0;
+        while (taken[key(x, y)] && guard < 20) {
+          x += deltas[dir].x;
+          y += deltas[dir].y;
+          guard += 1;
+        }
+        pos[next] = { x: x, y: y };
+        taken[key(x, y)] = true;
+        q.push(next);
+      });
+    }
+    return pos;
+  };
+
+  setup.renderMapHtml = function () {
+    if (!State.variables.map) {
+      return '<p class="map-empty">No active scene</p>';
+    }
+    var map = State.variables.map;
+    var pos = setup.layoutPositions(map);
+    var coords = Object.keys(pos).map(function (id) {
+      return pos[id];
+    });
+    var minX = Math.min.apply(
+      null,
+      coords.map(function (p) {
+        return p.x;
+      })
+    );
+    var maxX = Math.max.apply(
+      null,
+      coords.map(function (p) {
+        return p.x;
+      })
+    );
+    var minY = Math.min.apply(
+      null,
+      coords.map(function (p) {
+        return p.y;
+      })
+    );
+    var maxY = Math.max.apply(
+      null,
+      coords.map(function (p) {
+        return p.y;
+      })
+    );
+    var html =
+      '<div class="map-grid" style="grid-template-columns:repeat(' +
+      (maxX - minX + 1) +
+      ', minmax(4.2rem, 1fr))">';
+    for (var y = minY; y <= maxY; y++) {
+      for (var x = minX; x <= maxX; x++) {
+        var id = null;
+        Object.keys(pos).forEach(function (rid) {
+          if (pos[rid].x === x && pos[rid].y === y) id = rid;
+        });
+        if (!id) {
+          html += '<div class="map-cell empty"></div>';
+          continue;
+        }
+        var room = map.rooms[id];
+        var cls = "map-cell";
+        if (id === State.variables.current) cls += " here";
+        else if (State.variables.visited.includes(id)) cls += " seen";
+        if (room.onFire) cls += " fire";
+        if (room.people > 0) cls += " victim";
+        if (room.gear.length) cls += " loot";
+        if (id === map.entrance) cls += " entrance";
+        html +=
+          '<div class="' +
+          cls +
+          '" title="' +
+          room.name.replace(/"/g, "&quot;") +
+          '"><span>' +
+          room.name.split(" ")[0] +
+          "</span></div>";
+      }
+    }
+    html += "</div>";
+    return html;
+  };
+
+  setup.statusText = function () {
+    if (!State.variables.difficulty) return "Shift desk";
+    var bits = [State.variables.difficulty.label, "Shift " + State.variables.shiftLeft + " min"];
+    if (State.variables.phase === "mission") {
+      bits.push("Scene " + State.variables.sceneLeft + " min");
+      bits.push("Victims " + setup.remainingPeople());
+    }
+    if (State.variables.phase === "gear") {
+      bits.push("Gear " + State.variables.inventory.length + "/4");
+    }
+    if (State.variables.phase === "end") {
+      bits.push("Fires " + setup.burningCount());
+    }
+    return bits.join(" · ");
+  };
+})();
+</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,300" size="100,100">&lt;&lt;set $difficultyKey to &quot;&quot;&gt;&gt;
+&lt;&lt;set $difficulty to null&gt;&gt;
+&lt;&lt;set $shiftLeft to 0&gt;&gt;
+&lt;&lt;set $sceneLeft to 0&gt;&gt;
+&lt;&lt;set $inventory to []&gt;&gt;
+&lt;&lt;set $phase to null&gt;&gt;
+&lt;&lt;set $callIndex to 0&gt;&gt;
+&lt;&lt;set $map to null&gt;&gt;
+&lt;&lt;set $current to &quot;&quot;&gt;&gt;
+&lt;&lt;set $visited to []&gt;&gt;
+&lt;&lt;set $message to &quot;&quot;&gt;&gt;
+&lt;&lt;set $showingHelp to false&gt;&gt;
+&lt;&lt;set $resultTitle to &quot;&quot;&gt;&gt;
+&lt;&lt;set $resultBody to &quot;&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Start" tags="" position="400,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;Shift desk&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel passage-panel&quot;&gt;
+&lt;p class=&quot;eyebrow&quot;&gt;CSE 201 · Team 6&lt;/p&gt;
+&lt;h1&gt;Firehouse&lt;/h1&gt;
+&lt;p class=&quot;lede&quot;&gt;Gear up at the station, answer three neighborhood calls, then race home when the firehouse itself catches fire.&lt;/p&gt;
+&lt;div class=&quot;actions&quot;&gt;
+&lt;&lt;link &quot;New game&quot; &quot;Difficulty&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;High scores&quot; &quot;Scores&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;Help&quot; &quot;Menu Help&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel map-panel&quot;&gt;
+&lt;h2&gt;Map&lt;/h2&gt;
+&lt;p class=&quot;map-empty&quot;&gt;No active scene&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;footer-note&quot;&gt;Built in Twine (SugarCube) · click the links · each action costs 1 minute&lt;/p&gt;</tw-passagedata><tw-passagedata pid="3" name="Difficulty" tags="" position="650,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;Shift desk&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel passage-panel&quot;&gt;
+&lt;h2&gt;Select Difficulty&lt;/h2&gt;
+&lt;p&gt;Harder settings mean a shorter shift, a tighter scene clock, and more people to rescue.&lt;/p&gt;
+&lt;div class=&quot;actions&quot;&gt;
+&lt;&lt;link &quot;Easy — 180 min / 2 victims&quot; &quot;Play&quot;&gt;
+	&lt;&lt;run setup.beginShift(&quot;easy&quot;)&gt;&gt;
+&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;Normal — 150 min / 3 victims&quot; &quot;Play&quot;&gt;
+	&lt;&lt;run setup.beginShift(&quot;normal&quot;)&gt;&gt;
+&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;Hard — 120 min / 4 victims&quot; &quot;Play&quot;&gt;
+	&lt;&lt;run setup.beginShift(&quot;hard&quot;)&gt;&gt;
+&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;Back&quot; &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel map-panel&quot;&gt;
+&lt;h2&gt;Map&lt;/h2&gt;
+&lt;p class=&quot;map-empty&quot;&gt;No active scene&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="Scores" tags="" position="400,300" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;Shift desk&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel passage-panel&quot;&gt;
+&lt;h2&gt;High Scores&lt;/h2&gt;
+&lt;&lt;set _scores to setup.loadScores()&gt;&gt;
+&lt;ul class=&quot;score-list&quot;&gt;
+&lt;li&gt;Easy: &lt;&lt;if _scores.easy lt 0&gt;&gt;—&lt;&lt;else&gt;&gt;&lt;&lt;print _scores.easy&gt;&gt;%&lt;&lt;endif&gt;&gt;&lt;/li&gt;
+&lt;li&gt;Normal: &lt;&lt;if _scores.normal lt 0&gt;&gt;—&lt;&lt;else&gt;&gt;&lt;&lt;print _scores.normal&gt;&gt;%&lt;&lt;endif&gt;&gt;&lt;/li&gt;
+&lt;li&gt;Hard: &lt;&lt;if _scores.hard lt 0&gt;&gt;—&lt;&lt;else&gt;&gt;&lt;&lt;print _scores.hard&gt;&gt;%&lt;&lt;endif&gt;&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;actions&quot;&gt;
+&lt;&lt;link &quot;Back&quot; &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel map-panel&quot;&gt;
+&lt;h2&gt;Map&lt;/h2&gt;
+&lt;p class=&quot;map-empty&quot;&gt;No active scene&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="5" name="Menu Help" tags="" position="150,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;Shift desk&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel passage-panel&quot;&gt;
+&lt;h2&gt;Help&lt;/h2&gt;
+&lt;p&gt;This game is a Twine story. Every command is a passage link — no typing.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Start a shift and pick a difficulty&lt;/li&gt;
+&lt;li&gt;The map shows where you are, doors, gear, victims, and fires&lt;/li&gt;
+&lt;li&gt;Each action spends one minute of shift time&lt;/li&gt;
+&lt;/ul&gt;
+&lt;div class=&quot;actions&quot;&gt;
+&lt;&lt;link &quot;Back&quot; &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel map-panel&quot;&gt;
+&lt;h2&gt;Map&lt;/h2&gt;
+&lt;p class=&quot;map-empty&quot;&gt;No active scene&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="6" name="Play" tags="" position="900,100" size="100,100">&lt;&lt;if $showingHelp&gt;&gt;
+	&lt;&lt;include &quot;Help Panel&quot;&gt;&gt;
+&lt;&lt;else&gt;&gt;
+	&lt;&lt;include &quot;Play Panel&quot;&gt;&gt;
+&lt;&lt;endif&gt;&gt;</tw-passagedata><tw-passagedata pid="7" name="Play Panel" tags="" position="900,300" size="100,100">&lt;&lt;set _room to setup.room()&gt;&gt;
+&lt;div class=&quot;shell&quot;&gt;
+&lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;&lt;&lt;print setup.statusText()&gt;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel passage-panel&quot;&gt;
+&lt;&lt;if $phase is &quot;gear&quot;&gt;&gt;
+	&lt;p class=&quot;phase-tag&quot;&gt;Gear Up&lt;/p&gt;
+&lt;&lt;elseif $phase is &quot;mission&quot;&gt;&gt;
+	&lt;p class=&quot;phase-tag&quot;&gt;Call &lt;&lt;print $callIndex&gt;&gt;/3&lt;/p&gt;
+&lt;&lt;else&gt;&gt;
+	&lt;p class=&quot;phase-tag&quot;&gt;Station Fire&lt;/p&gt;
+&lt;&lt;endif&gt;&gt;
+&lt;h2&gt;&lt;&lt;print _room.name&gt;&gt;&lt;&lt;if _room.onFire&gt;&gt; · ON FIRE&lt;&lt;endif&gt;&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;&lt;print _room.description&gt;&gt;&lt;/p&gt;
+&lt;&lt;if _room.gear.length gt 0&gt;&gt;
+	&lt;p class=&quot;alert&quot;&gt;You see: &lt;&lt;print _room.gear.join(&quot;, &quot;)&gt;&gt;&lt;/p&gt;
+&lt;&lt;endif&gt;&gt;
+&lt;&lt;if _room.people is 1&gt;&gt;
+	&lt;p class=&quot;alert&quot;&gt;ALERT: 1 trapped person here.&lt;/p&gt;
+&lt;&lt;elseif _room.people gt 1&gt;&gt;
+	&lt;p class=&quot;alert&quot;&gt;ALERT: &lt;&lt;print _room.people&gt;&gt; trapped people here.&lt;/p&gt;
+&lt;&lt;endif&gt;&gt;
+&lt;&lt;if $phase is &quot;end&quot; and not _room.onFire&gt;&gt;
+	&lt;p class=&quot;ok&quot;&gt;This room is doused.&lt;/p&gt;
+&lt;&lt;endif&gt;&gt;
+&lt;p class=&quot;doors&quot;&gt;Doors: &lt;&lt;print Object.keys(_room.exits).join(&quot;, &quot;) || &quot;none&quot;&gt;&gt;&lt;/p&gt;
+&lt;div class=&quot;event-log&quot;&gt;&lt;&lt;print $message&gt;&gt;&lt;/div&gt;
+&lt;div class=&quot;actions&quot;&gt;
+&lt;&lt;for _dir, _dest range _room.exits&gt;&gt;
+	&lt;&lt;capture _dir&gt;&gt;
+		&lt;&lt;link `&quot;Go &quot; + _dir`&gt;&gt;
+			&lt;&lt;run Engine.play(setup.go(_dir))&gt;&gt;
+		&lt;&lt;/link&gt;&gt;
+	&lt;&lt;/capture&gt;&gt;
+&lt;&lt;/for&gt;&gt;
+&lt;&lt;for _item range _room.gear&gt;&gt;
+	&lt;&lt;capture _item&gt;&gt;
+		&lt;&lt;link `&quot;Take &quot; + _item`&gt;&gt;
+			&lt;&lt;run Engine.play(setup.takeGear(_item))&gt;&gt;
+		&lt;&lt;/link&gt;&gt;
+	&lt;&lt;/capture&gt;&gt;
+&lt;&lt;/for&gt;&gt;
+&lt;&lt;if $phase is &quot;mission&quot; and _room.people gt 0&gt;&gt;
+	&lt;&lt;link &quot;Rescue&quot;&gt;&gt;
+		&lt;&lt;run Engine.play(setup.rescue())&gt;&gt;
+	&lt;&lt;/link&gt;&gt;
+&lt;&lt;endif&gt;&gt;
+&lt;&lt;if $phase is &quot;end&quot;&gt;&gt;
+	&lt;&lt;link &quot;Douse&quot;&gt;&gt;
+		&lt;&lt;run Engine.play(setup.douse())&gt;&gt;
+	&lt;&lt;/link&gt;&gt;
+&lt;&lt;endif&gt;&gt;
+&lt;&lt;if $phase is &quot;gear&quot;&gt;&gt;
+	&lt;&lt;link &quot;Embark / Dispatch&quot;&gt;&gt;
+		&lt;&lt;run Engine.play(setup.embark())&gt;&gt;
+	&lt;&lt;/link&gt;&gt;
+	&lt;&lt;link `&quot;Inventory (&quot; + ($inventory.length ? $inventory.join(&quot;, &quot;) : &quot;empty&quot;) + &quot;)&quot;`&gt;&gt;
+		&lt;&lt;run Engine.play(setup.inventory())&gt;&gt;
+	&lt;&lt;/link&gt;&gt;
+&lt;&lt;endif&gt;&gt;
+&lt;&lt;if $phase is &quot;mission&quot;&gt;&gt;
+	&lt;&lt;link &quot;Leave building&quot;&gt;&gt;
+		&lt;&lt;run Engine.play(setup.leaveMission())&gt;&gt;
+	&lt;&lt;/link&gt;&gt;
+&lt;&lt;endif&gt;&gt;
+&lt;&lt;if $phase is &quot;end&quot;&gt;&gt;
+	&lt;&lt;link &quot;Leave station&quot;&gt;&gt;
+		&lt;&lt;run Engine.play(setup.leaveEnd())&gt;&gt;
+	&lt;&lt;/link&gt;&gt;
+&lt;&lt;endif&gt;&gt;
+&lt;&lt;link &quot;Help&quot;&gt;&gt;
+	&lt;&lt;run Engine.play(setup.showHelp())&gt;&gt;
+&lt;&lt;/link&gt;&gt;
+&lt;&lt;link &quot;Abort shift&quot;&gt;&gt;
+	&lt;&lt;run Engine.play(setup.abortShift())&gt;&gt;
+&lt;&lt;/link&gt;&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel map-panel&quot;&gt;
+&lt;h2&gt;&lt;&lt;print $map.name&gt;&gt;&lt;/h2&gt;
+&lt;div class=&quot;map-legend&quot;&gt;
+&lt;span&gt;&lt;i class=&quot;swatch here&quot;&gt;&lt;/i&gt;You&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;swatch seen&quot;&gt;&lt;/i&gt;Visited&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;swatch fire&quot;&gt;&lt;/i&gt;On fire&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;swatch victim&quot;&gt;&lt;/i&gt;Victim&lt;/span&gt;
+&lt;span&gt;&lt;i class=&quot;swatch loot&quot;&gt;&lt;/i&gt;Gear&lt;/span&gt;
+&lt;/div&gt;
+&lt;div class=&quot;map-frame&quot;&gt;&lt;&lt;print setup.renderMapHtml()&gt;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p class=&quot;footer-note&quot;&gt;Twine · SugarCube · clickable command links&lt;/p&gt;</tw-passagedata><tw-passagedata pid="8" name="Help Panel" tags="" position="1150,300" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;&lt;&lt;print setup.statusText()&gt;&gt;&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel passage-panel&quot;&gt;
+&lt;&lt;if $phase is &quot;gear&quot;&gt;&gt;
+	&lt;h2&gt;Help — Fire Station&lt;/h2&gt;
+	&lt;p&gt;Search the station and collect all four gear items, then embark.&lt;/p&gt;
+	&lt;ul&gt;
+	&lt;li&gt;Move with the direction links&lt;/li&gt;
+	&lt;li&gt;Take gear when you see it&lt;/li&gt;
+	&lt;li&gt;Embark only works with turnout suit, crowbar, ladder, and keys&lt;/li&gt;
+	&lt;/ul&gt;
+&lt;&lt;elseif $phase is &quot;mission&quot;&gt;&gt;
+	&lt;h2&gt;Help — Rescue Call&lt;/h2&gt;
+	&lt;p&gt;Find every trapped person, then leave from the entrance.&lt;/p&gt;
+	&lt;ul&gt;
+	&lt;li&gt;Rescue when a room alert appears&lt;/li&gt;
+	&lt;li&gt;Leave only works at the entrance with nobody left inside&lt;/li&gt;
+	&lt;li&gt;Both clocks tick on each action&lt;/li&gt;
+	&lt;/ul&gt;
+&lt;&lt;else&gt;&gt;
+	&lt;h2&gt;Help — Burning Firehouse&lt;/h2&gt;
+	&lt;p&gt;Douse every room, return to the Apparatus Bay, then leave.&lt;/p&gt;
+&lt;&lt;endif&gt;&gt;
+&lt;p&gt;Each action costs 1 shift minute.&lt;/p&gt;
+&lt;div class=&quot;actions&quot;&gt;
+&lt;&lt;link &quot;Continue&quot; &quot;Play&quot;&gt;
+	&lt;&lt;set $showingHelp to false&gt;&gt;
+&lt;&lt;/link&gt;&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel map-panel&quot;&gt;
+&lt;h2&gt;&lt;&lt;print $map.name&gt;&gt;&lt;/h2&gt;
+&lt;div class=&quot;map-frame&quot;&gt;&lt;&lt;print setup.renderMapHtml()&gt;&gt;&lt;/div&gt;
+&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="Result" tags="" position="900,500" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;Shift desk&lt;/div&gt;&lt;/div&gt;
+&lt;div class=&quot;panel passage-panel&quot;&gt;
+&lt;h2&gt;&lt;&lt;print $resultTitle&gt;&gt;&lt;/h2&gt;
+&lt;p&gt;&lt;&lt;print $resultBody&gt;&gt;&lt;/p&gt;
+&lt;div class=&quot;actions&quot;&gt;
+&lt;&lt;link &quot;Return to menu&quot; &quot;Start&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;div class=&quot;panel map-panel&quot;&gt;
+&lt;h2&gt;Map&lt;/h2&gt;
+&lt;p class=&quot;map-empty&quot;&gt;No active scene&lt;/p&gt;
+&lt;/div&gt;
+&lt;/div&gt;</tw-passagedata></tw-storydata>
+
+</body>
+</html>

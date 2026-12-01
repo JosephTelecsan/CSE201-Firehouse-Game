@@ -5,28 +5,47 @@ Joseph Telecsan, Caleb Litman, Carter Shiplett
 Gear up at the station, take three neighborhood calls, then put the firehouse
 itself out before time runs out.
 
-## Play the Twine game (browser)
+## Open / edit in the Twine app
 
-This is a real Twine story (SugarCube format).
+Twine does **not** open the `twine/` folder of `.twee` files like VS Code.
+You **import** an HTML story archive into Twine’s library.
 
-1. Open `web/index.html` in a browser  
-   or run: `npx --yes serve web`
-2. Click the passage links for every command (move, take, rescue, douse, help, leave)
+1. Open the **Twine** desktop app (library screen — list of stories).
+2. Click **Import** / **Import From File**.
+3. Choose this file in the project folder:
 
-### Edit in Twine
+   **`Firehouse.html`**
 
-- Source passages live in `twine/story.twee`
-- Map data / game logic: `twine/01-maps.js`, `twine/02-engine.js`
-- Styles: `twine/game.css`
-- Import into Twine 2: use `web/Firehouse-twine2-archive.html` (**Import From File**)
+4. You should see a story named **Firehouse**. Open it.
+5. Zoom out if needed (passages are Start, Difficulty, Play, etc.).
 
-### Rebuild the HTML after editing
+Also install the **SugarCube 2** story format in Twine if it asks
+(Twine → Formats / story formats). This project uses SugarCube, not Harlowe.
 
-Requires [Tweego](https://www.motoslave.net/tweego/) with SugarCube 2:
+### Play without Twine
+
+Open `web/index.html` in a browser (or `npx --yes serve web`).
+
+### After you edit in Twine
+
+Use **Build → Publish to File** to export a new HTML, **or** keep editing
+the source in `twine/` and rebuild with Tweego:
 
 ```
 tweego -f sugarcube-2 -o web/index.html twine
+tweego -f sugarcube-2 -a -o Firehouse.html twine
 ```
+
+## Source layout
+
+| Path | What it is |
+|------|------------|
+| `Firehouse.html` | **Import this into Twine** |
+| `twine/story.twee` | Passage source (for Tweego / VS Code) |
+| `twine/*.js` | Story JavaScript |
+| `twine/game.css` | Story stylesheet |
+| `web/index.html` | Compiled game for players |
+| `src/firehouse/` | Original Java terminal game |
 
 ## Terminal Java version
 

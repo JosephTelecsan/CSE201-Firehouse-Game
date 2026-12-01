@@ -1,4 +1,4 @@
-:: StoryTitle
+﻿:: StoryTitle
 Firehouse
 
 
@@ -11,7 +11,7 @@ Firehouse
 }
 
 
-:: StoryInit
+:: StoryInit {"position":"100,300"}
 <<set $difficultyKey to "">>
 <<set $difficulty to null>>
 <<set $shiftLeft to 0>>
@@ -28,7 +28,7 @@ Firehouse
 <<set $resultBody to "">>
 
 
-:: Start
+:: Start {"position":"400,100"}
 <div class="shell">
 <div class="topbar"><div class="brand">Firehouse</div><div class="status">Shift desk</div></div>
 <div class="panel passage-panel">
@@ -49,7 +49,7 @@ Firehouse
 <p class="footer-note">Built in Twine (SugarCube) · click the links · each action costs 1 minute</p>
 
 
-:: Difficulty
+:: Difficulty {"position":"650,100"}
 <div class="shell">
 <div class="topbar"><div class="brand">Firehouse</div><div class="status">Shift desk</div></div>
 <div class="panel passage-panel">
@@ -75,7 +75,7 @@ Firehouse
 </div>
 
 
-:: Scores
+:: Scores {"position":"400,300"}
 <div class="shell">
 <div class="topbar"><div class="brand">Firehouse</div><div class="status">Shift desk</div></div>
 <div class="panel passage-panel">
@@ -97,7 +97,7 @@ Firehouse
 </div>
 
 
-:: Menu Help
+:: Menu Help {"position":"150,100"}
 <div class="shell">
 <div class="topbar"><div class="brand">Firehouse</div><div class="status">Shift desk</div></div>
 <div class="panel passage-panel">
@@ -119,7 +119,7 @@ Firehouse
 </div>
 
 
-:: Play
+:: Play {"position":"900,100"}
 <<if $showingHelp>>
 	<<include "Help Panel">>
 <<else>>
@@ -127,7 +127,7 @@ Firehouse
 <<endif>>
 
 
-:: Play Panel
+:: Play Panel {"position":"900,300"}
 <<set _room to setup.room()>>
 <div class="shell">
 <div class="topbar"><div class="brand">Firehouse</div><div class="status"><<print setup.statusText()>></div></div>
@@ -220,7 +220,7 @@ Firehouse
 <p class="footer-note">Twine · SugarCube · clickable command links</p>
 
 
-:: Help Panel
+:: Help Panel {"position":"1150,300"}
 <div class="shell">
 <div class="topbar"><div class="brand">Firehouse</div><div class="status"><<print setup.statusText()>></div></div>
 <div class="panel passage-panel">
@@ -258,7 +258,7 @@ Firehouse
 </div>
 
 
-:: Result
+:: Result {"position":"900,500"}
 <div class="shell">
 <div class="topbar"><div class="brand">Firehouse</div><div class="status">Shift desk</div></div>
 <div class="panel passage-panel">
@@ -273,3 +273,4 @@ Firehouse
 <p class="map-empty">No active scene</p>
 </div>
 </div>
+

@@ -1093,7 +1093,7 @@ setup.Maps = (() => {
     return bits.join(" · ");
   };
 })();
-</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,100" size="100,100">&lt;&lt;set $difficultyKey to &quot;&quot;&gt;&gt;
+</script><tw-passagedata pid="1" name="StoryInit" tags="" position="100,300" size="100,100">&lt;&lt;set $difficultyKey to &quot;&quot;&gt;&gt;
 &lt;&lt;set $difficulty to null&gt;&gt;
 &lt;&lt;set $shiftLeft to 0&gt;&gt;
 &lt;&lt;set $sceneLeft to 0&gt;&gt;
@@ -1106,7 +1106,7 @@ setup.Maps = (() => {
 &lt;&lt;set $message to &quot;&quot;&gt;&gt;
 &lt;&lt;set $showingHelp to false&gt;&gt;
 &lt;&lt;set $resultTitle to &quot;&quot;&gt;&gt;
-&lt;&lt;set $resultBody to &quot;&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Start" tags="" position="225,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;&lt;set $resultBody to &quot;&quot;&gt;&gt;</tw-passagedata><tw-passagedata pid="2" name="Start" tags="" position="400,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
 &lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;Shift desk&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;panel passage-panel&quot;&gt;
 &lt;p class=&quot;eyebrow&quot;&gt;CSE 201 · Team 6&lt;/p&gt;
@@ -1123,7 +1123,7 @@ setup.Maps = (() => {
 &lt;p class=&quot;map-empty&quot;&gt;No active scene&lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p class=&quot;footer-note&quot;&gt;Built in Twine (SugarCube) · click the links · each action costs 1 minute&lt;/p&gt;</tw-passagedata><tw-passagedata pid="3" name="Difficulty" tags="" position="350,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;p class=&quot;footer-note&quot;&gt;Built in Twine (SugarCube) · click the links · each action costs 1 minute&lt;/p&gt;</tw-passagedata><tw-passagedata pid="3" name="Difficulty" tags="" position="650,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
 &lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;Shift desk&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;panel passage-panel&quot;&gt;
 &lt;h2&gt;Select Difficulty&lt;/h2&gt;
@@ -1145,7 +1145,7 @@ setup.Maps = (() => {
 &lt;h2&gt;Map&lt;/h2&gt;
 &lt;p class=&quot;map-empty&quot;&gt;No active scene&lt;/p&gt;
 &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="Scores" tags="" position="475,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="4" name="Scores" tags="" position="400,300" size="100,100">&lt;div class=&quot;shell&quot;&gt;
 &lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;Shift desk&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;panel passage-panel&quot;&gt;
 &lt;h2&gt;High Scores&lt;/h2&gt;
@@ -1163,7 +1163,7 @@ setup.Maps = (() => {
 &lt;h2&gt;Map&lt;/h2&gt;
 &lt;p class=&quot;map-empty&quot;&gt;No active scene&lt;/p&gt;
 &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="5" name="Menu Help" tags="" position="600,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="5" name="Menu Help" tags="" position="150,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
 &lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;Shift desk&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;panel passage-panel&quot;&gt;
 &lt;h2&gt;Help&lt;/h2&gt;
@@ -1181,11 +1181,11 @@ setup.Maps = (() => {
 &lt;h2&gt;Map&lt;/h2&gt;
 &lt;p class=&quot;map-empty&quot;&gt;No active scene&lt;/p&gt;
 &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="6" name="Play" tags="" position="725,100" size="100,100">&lt;&lt;if $showingHelp&gt;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="6" name="Play" tags="" position="900,100" size="100,100">&lt;&lt;if $showingHelp&gt;&gt;
 	&lt;&lt;include &quot;Help Panel&quot;&gt;&gt;
 &lt;&lt;else&gt;&gt;
 	&lt;&lt;include &quot;Play Panel&quot;&gt;&gt;
-&lt;&lt;endif&gt;&gt;</tw-passagedata><tw-passagedata pid="7" name="Play Panel" tags="" position="850,100" size="100,100">&lt;&lt;set _room to setup.room()&gt;&gt;
+&lt;&lt;endif&gt;&gt;</tw-passagedata><tw-passagedata pid="7" name="Play Panel" tags="" position="900,300" size="100,100">&lt;&lt;set _room to setup.room()&gt;&gt;
 &lt;div class=&quot;shell&quot;&gt;
 &lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;&lt;&lt;print setup.statusText()&gt;&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;panel passage-panel&quot;&gt;
@@ -1274,7 +1274,7 @@ setup.Maps = (() => {
 &lt;div class=&quot;map-frame&quot;&gt;&lt;&lt;print setup.renderMapHtml()&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p class=&quot;footer-note&quot;&gt;Twine · SugarCube · clickable command links&lt;/p&gt;</tw-passagedata><tw-passagedata pid="8" name="Help Panel" tags="" position="975,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;p class=&quot;footer-note&quot;&gt;Twine · SugarCube · clickable command links&lt;/p&gt;</tw-passagedata><tw-passagedata pid="8" name="Help Panel" tags="" position="1150,300" size="100,100">&lt;div class=&quot;shell&quot;&gt;
 &lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;&lt;&lt;print setup.statusText()&gt;&gt;&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;panel passage-panel&quot;&gt;
 &lt;&lt;if $phase is &quot;gear&quot;&gt;&gt;
@@ -1308,7 +1308,7 @@ setup.Maps = (() => {
 &lt;h2&gt;&lt;&lt;print $map.name&gt;&gt;&lt;/h2&gt;
 &lt;div class=&quot;map-frame&quot;&gt;&lt;&lt;print setup.renderMapHtml()&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;
-&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="Result" tags="" position="1100,100" size="100,100">&lt;div class=&quot;shell&quot;&gt;
+&lt;/div&gt;</tw-passagedata><tw-passagedata pid="9" name="Result" tags="" position="900,500" size="100,100">&lt;div class=&quot;shell&quot;&gt;
 &lt;div class=&quot;topbar&quot;&gt;&lt;div class=&quot;brand&quot;&gt;Firehouse&lt;/div&gt;&lt;div class=&quot;status&quot;&gt;Shift desk&lt;/div&gt;&lt;/div&gt;
 &lt;div class=&quot;panel passage-panel&quot;&gt;
 &lt;h2&gt;&lt;&lt;print $resultTitle&gt;&gt;&lt;/h2&gt;
