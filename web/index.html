@@ -7,6 +7,10 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!--
+    Page shell for the browser demo.
+    #log holds story text, #map is the SVG floorplan, and .controls holds the buttons.
+  -->
   <div class="wrap">
     <h1>FIREHOUSE</h1>
     <p class="note">A CSE201 Project by Joseph Telecsan, Caleb Litman, and Carter Shiplett</p>
@@ -21,6 +25,7 @@
     <div class="controls">
       <div class="section-label">Move</div>
       <div class="row" style="align-items:center">
+        <!-- Compass pad: N/W/E/S map to north/west/east/south commands -->
         <div class="pad">
           <button type="button" class="n" data-cmd="north">N</button>
           <button type="button" class="w" data-cmd="west">W</button>
@@ -29,11 +34,13 @@
         </div>
       </div>
       <div class="section-label">Actions</div>
+      <!-- Filled by main.js from FirehouseGame.ACTIONS -->
       <div class="row" id="actionBtns"></div>
       <div class="section-label">Menu</div>
+      <!-- Filled by main.js from FirehouseGame.MENU -->
       <div class="row" id="menuBtns"></div>
       <form class="row" id="cmdForm" style="margin-top:0.75rem">
-        <input id="cmd" type="text" autocomplete="off" placeholder="Or type a command…" />
+        <input id="cmd" type="text" autocomplete="off" placeholder="Or type a command..." />
         <button class="primary" type="submit">Send</button>
         <button type="button" id="restart">Restart</button>
       </form>
@@ -42,11 +49,11 @@
 
   <!--
     File guide:
-      css/styles.css  — look & feel
-      js/maps.js      — floorplans + fixed map coordinates (same exits as Java)
-      js/map-view.js  — SVG map drawing (only links real exits)
-      js/game.js      — game loop / commands (browser demo of Java Game)
-      js/main.js      — hooks DOM buttons to the game
+      css/styles.css  look and feel
+      js/maps.js      floorplans and fixed map coordinates (same exits as Java)
+      js/map-view.js  SVG map drawing (only links real exits)
+      js/game.js      game loop and commands (browser demo of Java Game)
+      js/main.js      hooks DOM buttons to the game
   -->
   <script src="js/maps.js"></script>
   <script src="js/map-view.js"></script>

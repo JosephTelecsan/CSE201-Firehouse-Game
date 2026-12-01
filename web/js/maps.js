@@ -1,17 +1,20 @@
 /**
- * Floorplans for the browser demo (mirrors Java Mission / FireStation graphs).
+ * Floorplans for the browser demo.
+ * Mirrors the Java Mission / FireStation graphs.
  *
  * Coordinates are a fire-escape grid: every linked pair of rooms shares a
  * side in the matching N/S/E/W direction. Lines on the SVG are always straight.
- *
  * y decreases northward; x increases eastward.
  *
- * window.FirehouseMaps
+ * Exposed as window.FirehouseMaps.
  */
 (function () {
+  /** Opposite compass words for two-way doors. */
   const OPP = { north: "south", south: "north", east: "west", west: "east" };
+  /** Grid step for each compass direction. */
   const DELTA = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
 
+  /** Builds one room object with exits, gear, fire flag, and map coords. */
   function room(id, name, desc, extra) {
     return {
       id,
@@ -25,11 +28,13 @@
     };
   }
 
+  /** Wires a two-way door between rooms a and b. */
   function link(a, dir, b) {
     a.exits[dir] = b.id;
     b.exits[OPP[dir]] = a.id;
   }
 
+  /** Packs rooms into a map object starting at startId. */
   function mapFrom(rooms, startId) {
     return {
       rooms: Object.fromEntries(rooms.map((r) => [r.id, r])),
@@ -38,6 +43,7 @@
     };
   }
 
+  /** Deep-ish copy so each scene gets its own mutable gear and fire state. */
   function cloneMap(m) {
     const rooms = {};
     for (const [id, r] of Object.entries(m.rooms)) {
@@ -46,6 +52,7 @@
     return { rooms, current: m.current, entrance: m.entrance };
   }
 
+  /** Dev check: every exit must land on the neighboring cell, no overlaps. */
   function assertContinuous(label, map) {
     const seen = {};
     for (const r of Object.values(map.rooms)) {
@@ -56,12 +63,13 @@
         const n = map.rooms[nextId];
         const [dx, dy] = DELTA[dir];
         if (!n || n.x !== r.x + dx || n.y !== r.y + dy) {
-          console.warn(`[FirehouseMaps] ${label}: ${r.id} —${dir}→ ${nextId} not adjacent`);
+          console.warn(`[FirehouseMaps] ${label}: ${r.id} -${dir}-> ${nextId} not adjacent`);
         }
       }
     }
   }
 
+  /** Starting firehouse used for gear up. */
   function buildStation() {
     const bay = room("bay", "Apparatus Bay", "The truck bay. Hoses hang on the wall. The engine waits with its doors shut.", { gear: ["ladder"], x: 0, y: 0 });
     const locker = room("locker", "Locker Room", "Rows of lockers and a bench. Turnout gear usually lives here.", { gear: ["turnout suit"], x: 0, y: -1 });
@@ -77,6 +85,7 @@
     return map;
   }
 
+  /** Burning station used for the finale. */
   function buildEndStation() {
     const bay = room("bay", "Apparatus Bay", "The truck bay. Hoses hang on the wall, smoldering. Sirens wail.", { onFire: true, x: 0, y: 0 });
     const locker = room("locker", "Locker Room", "Rows of lockers and a bench. The smoke is thick, the air is hot and heavy.", { onFire: true, x: 0, y: -1 });
@@ -116,6 +125,7 @@
     return map;
   }
 
+  /** 6 Tanglewood Drive call layout. */
   function buildTanglewood() {
     const east = room("east_foyer", "Front Foyer (East)", "Thick dark smoke is pouring out of the open front door behind you.", { x: 0, y: 0 });
     const west = room("west_foyer", "Front Foyer (West)", "As you get further from the door the smoke gets thicker.", { x: -1, y: 0 });
@@ -154,6 +164,7 @@
     return built;
   }
 
+  /** 13 Willow Street call layout. */
   function buildWillow() {
     const living = room("living_room", "Living Room", "Smoke pours of the open door behind you; in front of you is a burning couch.", { x: 0, y: 0 });
     const gym = room("gym", "Gym", "The smoke is thick in the room, the treadmill is on fire.", { x: -1, y: 0 });
@@ -189,6 +200,7 @@
     return built;
   }
 
+  /** 42 Edgefield Road call layout. */
   function buildEdgefield() {
     const south = room("hallway_south", "Southern Hallway", "Smoke pours of the open door behind you. The hallway is filled with smoke and heat.", { x: 0, y: 0 });
     const living = room("living_room", "Living Room", "The living room is filled with smoke and flames; the couch is on fire.", { x: -1, y: 0 });
@@ -225,6 +237,7 @@
     return built;
   }
 
+  /** 10 Ridgeview Court call layout. */
   function buildRidgeview() {
     const foyer = room("foyer", "Foyer", "A tight entryway. Alarm sirens wail overhead.", { x: 0, y: 0 });
     const kitchen = room("kitchen", "Kitchen", "Grease fire remnants hiss on the stove. Cabinets hang open.", { x: 1, y: 0 });
@@ -259,6 +272,7 @@
     return built;
   }
 
+  /** Nell's Diner call layout. */
   function buildDiner() {
     const foyer = room("foyer", "Foyer", "Thick dark smoke curls from within the kitchen.", { x: 2, y: 2 });
     const dining = room("dining_area", "Dining Area", "The tiles beneath your boots are slick with grease. The red seats are burning.", { x: 2, y: 1 });
@@ -304,6 +318,7 @@
     return built;
   }
 
+  /** Grafton Drive call layout. */
   function buildGrafton() {
     const foyer = room("foyer", "Front Foyer", "Thick dark smoke curls down the main staircase. Leaking out of the open front door behind you.", { x: 0, y: 0 });
     const living = room("living", "Living Room", "A couch smolders near the fireplace. Visibility is low.", { x: -1, y: 0 });
@@ -351,11 +366,13 @@
     return built;
   }
 
+  /** Public API used by game.js. */
   window.FirehouseMaps = {
     OPP,
     cloneMap,
     buildStation,
     buildEndStation,
+    /** Builders for the six neighborhood calls, in the same order as Java. */
     layouts() {
       return [buildTanglewood, buildWillow, buildEdgefield, buildRidgeview, buildDiner, buildGrafton];
     },

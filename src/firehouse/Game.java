@@ -2,14 +2,25 @@ package firehouse;
 
 import java.util.Map;
 
+/**
+ * Main loop for the terminal Firehouse game.
+ * We run the menu, then gear up, three neighborhood calls, and the burning station finale.
+ */
 public final class Game {
     private final TextEngine text;
     private final HighScores highScores = new HighScores();
 
+    /**
+     * @param text console we print to and read commands from
+     */
     public Game(TextEngine text) {
         this.text = text;
     }
 
+    /**
+     * Keeps showing the main menu until the player quits.
+     * Choosing new game starts a full shift.
+     */
     public void run() {
         boolean running = true;
         while (running) {
@@ -46,6 +57,7 @@ public final class Game {
         text.println("Shift desk closed.");
     }
 
+    /** Prints the best saved percent for each difficulty. */
     private void printHighScores() {
         text.println("HIGH SCORES");
         for (Difficulty difficulty : Difficulty.values()) {
@@ -53,6 +65,7 @@ public final class Game {
         }
     }
 
+    /** Title screen and the three menu choices. */
     private void printIntro() {
         text.println("FIRE HOUSE");
         text.println("");
@@ -63,13 +76,17 @@ public final class Game {
         text.println("3) Exit");
     }
 
+    /** Help text while we are still on the main menu. */
     private void printMenuHelp() {
         text.println("Commands: new game, scores, help, exit");
         text.println("Difficulty: not selected");
         text.println("Time remaining: shift has not started");
     }
 
-    /** Clock starts after difficulty is chosen. */
+    /**
+     * Runs one full shift after difficulty is chosen.
+     * Order is firehouse gear up, three missions, then the end station fire.
+     */
     private void startShift() {
         Difficulty difficulty = chooseDifficulty();
         if (difficulty == null) {
@@ -110,6 +127,12 @@ public final class Game {
         }
     }
     
+    /**
+     * One neighborhood rescue call.
+     * The player must find every victim and leave from the entrance before either clock runs out.
+     *
+     * @return {@code true} when the call is cleared
+     */
     private boolean runMission(Difficulty difficulty, ShiftTimer timer) {
     	Mission mission = new Mission(difficulty);
     	ShiftTimer scenarioTimer = new ShiftTimer(difficulty.scenarioLimitMinutes());
@@ -194,6 +217,7 @@ public final class Game {
         return false;
     }
 
+    /** Describes the current mission room, victims here, and doors. */
     private void lookHouse(Mission mission) {
         Room room = mission.current();
         text.println(room.name());
@@ -218,6 +242,7 @@ public final class Game {
         text.println(exits.toString());
     }
 
+    /** Walks one step inside the mission building when the door exists. */
     private void moveHouse(Mission mission, String rawDirection) {
         String direction = normalizeDirection(rawDirection);
         if (direction == null || !mission.go(direction)) {
@@ -227,6 +252,7 @@ public final class Game {
         lookHouse(mission);
     }
 
+    /** Saves one person from the current room if anyone is here. */
     private void rescuePeople(Mission mission) {
         if (mission.rescuePeopleInCurrentRoom()) {
             int rescued = mission.totalPeople() - mission.remainingPeople();
@@ -236,6 +262,7 @@ public final class Game {
         }
     }
 
+    /** Help text during a neighborhood call. */
     private void printMissionHelp(Mission mission, ShiftTimer shiftTimer, ShiftTimer scenarioTimer) {
         text.println("Commands: look, go <direction>, rescue, leave, help, quit");
         text.println("Directions: north, south, east, west");
@@ -244,6 +271,11 @@ public final class Game {
         text.println("Shift time remaining: " + shiftTimer.remainingMinutes() + " min");
     }
     
+    /**
+     * Opening phase: search the station and pick up every required gear piece.
+     *
+     * @return {@code true} when the player embarks with a full kit
+     */
     private boolean runFirehouse(Difficulty difficulty, ShiftTimer timer) {
         FireStation station = new FireStation();
         Inventory inventory = new Inventory();
@@ -307,6 +339,7 @@ public final class Game {
         return false;
     }
     
+    /** Describes a firehouse room, gear on the floor, and doors. */
     private void look(Room room) {
         text.println(room.name());
         text.println(room.description());
@@ -336,6 +369,7 @@ public final class Game {
         text.println(exits.toString());
     }
 
+    /** Moves a named gear piece from the current station room into inventory. */
     private void takeGear(FireStation station, Inventory inventory, String itemName) {
         Gear gear = Gear.fromCommand(itemName);
         if (gear == null) {
@@ -357,6 +391,7 @@ public final class Game {
         }
     }
 
+    /** Walks one step inside the starting firehouse. */
     private void move(FireStation station, String rawDirection) {
         String direction = normalizeDirection(rawDirection);
         if (direction == null || !station.go(direction)) {
@@ -366,6 +401,11 @@ public final class Game {
         look(station.current());
     }
 
+    /**
+     * Turns short or long direction words into a canonical compass string.
+     *
+     * @return {@code north}/{@code south}/{@code east}/{@code west}, or {@code null}
+     */
     private static String normalizeDirection(String command) {
         switch (command) {
             case "n":
@@ -385,6 +425,11 @@ public final class Game {
         }
     }
 
+    /**
+     * Asks for easy, normal, or hard before the shift clock starts.
+     *
+     * @return the chosen difficulty, or {@code null} if the player backs out
+     */
     private Difficulty chooseDifficulty() {
         text.println("Select difficulty: easy, normal, hard");
         while (true) {
@@ -410,6 +455,7 @@ public final class Game {
         }
     }
 
+    /** Help text during the gear up phase. */
     private void printFirehouseHelp(Difficulty difficulty, ShiftTimer timer, Inventory inventory) {
         text.println("Commands: look, go <direction>, take <gear>, inventory, embark, help, quit");
         text.println("Directions: north, south, east, west");
@@ -420,6 +466,12 @@ public final class Game {
         text.println("Time remaining: " + timer.remainingMinutes() + " min");
     }
 
+    /**
+     * Final phase: the station itself is on fire.
+     * Douse every room, then leave from the bay entrance.
+     *
+     * @return {@code true} when the station is clear and the player exits
+     */
     private boolean runEndFireStation(Difficulty difficulty, ShiftTimer timer) {
         EndFireStation station = new EndFireStation();
         String entranceId = station.current().id();
@@ -503,6 +555,7 @@ public final class Game {
         return false;
     }
 
+    /** Describes the current end station room and whether it is still burning. */
     private void lookEndStation(EndFireStation station) {
         Room room = station.current();
         text.println(room.name() + (room.isOnFire() ? " [ON FIRE]" : " [DOUSED]"));
@@ -520,6 +573,7 @@ public final class Game {
         text.println(exits.toString());
     }
 
+    /** Walks one step inside the burning station. */
     private void moveEndStation(EndFireStation station, String rawDirection) {
         String direction = normalizeDirection(rawDirection);
         if (direction == null || !station.go(direction)) {

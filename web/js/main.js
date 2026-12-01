@@ -1,11 +1,12 @@
 /**
- * Wires the DOM to FirehouseGame + FirehouseMapView.
- * Load order: maps.js → map-view.js → game.js → main.js
+ * Wires the DOM to FirehouseGame and FirehouseMapView.
+ * Load order: maps.js, map-view.js, game.js, then this file.
  */
 (function () {
   const Game = window.FirehouseGame;
   const MapView = window.FirehouseMapView;
 
+  /** Frequently used page elements. */
   const el = {
     log: document.getElementById("log"),
     status: document.getElementById("status"),
@@ -16,8 +17,10 @@
   };
 
   const state = Game.createState();
+  /** How many log lines we have already painted into the DOM. */
   let logCount = 0;
 
+  /** Builds a row of command buttons that start disabled. */
   function makeButtons(container, labels) {
     container.innerHTML = "";
     for (const label of labels) {
@@ -38,6 +41,7 @@
     btn.addEventListener("click", () => run(btn.dataset.cmd));
   });
 
+  /** Appends any new log entries and scrolls to the bottom. */
   function flushLog() {
     while (logCount < state.log.length) {
       const entry = state.log[logCount++];
@@ -49,6 +53,7 @@
     el.log.scrollTop = el.log.scrollHeight;
   }
 
+  /** Syncs status text, button enable state, and the SVG map. */
   function refresh() {
     flushLog();
     el.status.textContent = Game.statusTitle(state);
@@ -64,11 +69,12 @@
     });
   }
 
+  /** Sends one command into the game and refreshes the UI. */
   function run(command) {
     const before = state.log.length;
     Game.handle(state, command);
     if (state.log.length < before) {
-      // log was cleared (new scene) — rebuild the panel
+      // Log was cleared for a new scene, so rebuild the panel from scratch.
       el.log.innerHTML = "";
       logCount = 0;
     }

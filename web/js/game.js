@@ -1,26 +1,29 @@
 /**
- * Browser demo game loop — same phases as firehouse.Game in Java.
- * Depends on FirehouseMaps.
- *
- * window.FirehouseGame
+ * Browser demo game loop. Same phases as firehouse.Game in Java.
+ * Depends on FirehouseMaps. Exposed as window.FirehouseGame.
  */
 (function () {
   const Maps = () => window.FirehouseMaps;
   const OPP = () => Maps().OPP;
 
+  /** Difficulty table matching the Java Difficulty enum. */
   const DIFF = {
     easy: { key: "easy", label: "Easy", shift: 180, scene: 50, victims: 2 },
     normal: { key: "normal", label: "Normal", shift: 150, scene: 40, victims: 3 },
     hard: { key: "hard", label: "Hard", shift: 120, scene: 35, victims: 4 },
   };
+  /** Required kit before embark, same list as Java Gear. */
   const GEAR = ["turnout suit", "crowbar", "ladder", "keys"];
+  /** Action buttons we always show (greyed out when not usable). */
   const ACTIONS = [
     "look", "inventory",
     "take ladder", "take turnout suit", "take crowbar", "take keys",
     "embark", "rescue", "douse", "leave",
   ];
+  /** Menu buttons we always show. */
   const MENU = ["new game", "scores", "easy", "normal", "hard", "help", "quit"];
 
+  /** Fresh play state for a browser session. */
   function createState() {
     return {
       screen: "menu",
@@ -37,18 +40,22 @@
     };
   }
 
+  /** Current room object on the active map. */
   function cur(state) {
     return state.map.rooms[state.map.current];
   }
 
+  /** How many rooms are still on fire. */
   function burningCount(map) {
     return Object.values(map.rooms).filter((r) => r.onFire).length;
   }
 
+  /** How many people are still somewhere on the call. */
   function victimsLeft(state) {
     return Object.values(state.people).reduce((a, b) => a + b, 0);
   }
 
+  /** Drops victims into random non-entrance rooms. */
   function placeVictims(map, count) {
     const people = {};
     const ids = Object.keys(map.rooms).filter((id) => id !== map.entrance);
@@ -59,6 +66,7 @@
     return people;
   }
 
+  /** One step toward the entrance, or null when already there. */
   function exitHint(map) {
     if (map.current === map.entrance) return null;
     const prev = { [map.entrance]: null };
@@ -78,6 +86,7 @@
     return null;
   }
 
+  /** Commands that should light up for the current screen. */
   function enabledCommands(state) {
     const e = new Set();
     const s = state.screen;
@@ -103,22 +112,24 @@
     return e;
   }
 
+  /** Short status line above the log. */
   function statusTitle(state) {
     if (state.screen === "difficulty") return "Select difficulty";
     if (state.screen === "scores") return "High scores";
     if (state.screen === "station") {
-      return `${cur(state).name} · ${state.time} min · gear ${[...state.inventory].join(", ") || "empty"}`;
+      return `${cur(state).name} | ${state.time} min | gear ${[...state.inventory].join(", ") || "empty"}`;
     }
     if (state.screen === "mission") {
-      return `${state.layoutName} — ${cur(state).name} · victims ${victimsLeft(state)} · scene ${state.sceneTime} · shift ${state.time}`;
+      return `${state.layoutName}: ${cur(state).name} | victims ${victimsLeft(state)} | scene ${state.sceneTime} | shift ${state.time}`;
     }
     if (state.screen === "end") {
-      return `${cur(state).name} · burning ${burningCount(state.map)} · ${state.time} min`;
+      return `${cur(state).name} | burning ${burningCount(state.map)} | ${state.time} min`;
     }
     if (state.screen === "closed") return "Shift desk closed";
     return "Firehouse";
   }
 
+  /** Room list shaped for the SVG map view. */
   function uiRooms(state) {
     if (!state.map) return [];
     return Object.values(state.map.rooms).map((r) => ({
@@ -132,10 +143,12 @@
     }));
   }
 
+  /** Appends a line to the on-screen log. */
   function pushLog(state, text, cls) {
     state.log.push({ text, cls: cls || "" });
   }
 
+  /** Look text while gearing up at the station. */
   function lookStation(state) {
     const r = cur(state);
     pushLog(state, r.name);
@@ -144,6 +157,7 @@
     pushLog(state, "Doors: " + Object.keys(r.exits).join(", "));
   }
 
+  /** Look text during a neighborhood call. */
   function lookMission(state) {
     const r = cur(state);
     pushLog(state, r.name);
@@ -156,6 +170,7 @@
     pushLog(state, "Doors: " + Object.keys(r.exits).join(", "));
   }
 
+  /** Look text during the burning station finale. */
   function lookEnd(state) {
     const r = cur(state);
     pushLog(state, r.name + (r.onFire ? " [ON FIRE]" : " [DOUSED]"));
@@ -163,6 +178,10 @@
     pushLog(state, "Exits: " + Object.keys(r.exits).join(", "));
   }
 
+  /**
+   * Spends one minute on the shift clock (and scene clock when asked).
+   * Returns false when time ran out.
+   */
   function tick(state, useScene) {
     state.time -= 1;
     if (useScene) state.sceneTime -= 1;
@@ -174,6 +193,7 @@
     return true;
   }
 
+  /** Resets into the main menu screen. */
   function showMenu(state) {
     state.screen = "menu";
     state.map = null;
@@ -188,6 +208,7 @@
     pushLog(state, "3) Exit");
   }
 
+  /** Prints stored high scores into the log. */
   function showScores(state) {
     state.screen = "scores";
     state.map = null;
@@ -199,6 +220,7 @@
     }
   }
 
+  /** Asks the player to pick easy, normal, or hard. */
   function showDifficulty(state) {
     state.screen = "difficulty";
     state.map = null;
@@ -206,6 +228,7 @@
     pushLog(state, "Select difficulty: easy, normal, hard");
   }
 
+  /** Starts the firehouse gear-up phase after difficulty is chosen. */
   function startShift(state, diff) {
     state.diff = diff;
     state.time = diff.shift;
@@ -220,6 +243,7 @@
     lookStation(state);
   }
 
+  /** Starts the next neighborhood call (up to three). */
   function startMission(state) {
     const layouts = Maps().layouts();
     const layout = layouts[Math.floor(Math.random() * layouts.length)]();
@@ -237,6 +261,7 @@
     lookMission(state);
   }
 
+  /** Starts the burning station finale. */
   function startEnd(state) {
     state.map = Maps().cloneMap(Maps().buildEndStation());
     state.people = {};
@@ -247,6 +272,7 @@
     lookEnd(state);
   }
 
+  /** Scores the shift from remaining time and returns to a closed desk. */
   function finishShift(state) {
     const score = Math.floor((100 * state.time) / state.diff.shift);
     const prev = state.scores[state.diff.key];
@@ -265,6 +291,7 @@
     if (isNew) pushLog(state, `New ${state.diff.label} high score!`, "ok");
   }
 
+  /** Handles one player command for the current screen. */
   function handle(state, raw) {
     const command = (raw || "").trim().toLowerCase();
     if (!command) return;
@@ -429,6 +456,7 @@
     }
   }
 
+  /** Public API used by main.js. */
   window.FirehouseGame = {
     DIFF,
     GEAR,

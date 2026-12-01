@@ -6,8 +6,11 @@ import java.util.Map;
 import java.util.List;
 import java.util.Random;
 
-// 
-public final class Mission {	
+/**
+ * One neighborhood rescue call.
+ * We pick one of six fixed floorplans, place victims, and track the way back to the door.
+ */
+public final class Mission {
 	private final Map<String, Integer> peopleByRoom = new LinkedHashMap<>();
 	private final Map<String, Room> rooms = new LinkedHashMap<>();
     private final Map<String, String> exitDirections = new LinkedHashMap<>();
@@ -15,11 +18,22 @@ public final class Mission {
 	private final String layoutName;
 	private Room current;
 	private final int totalPeople;
-	
+
+    /**
+     * Builds a random call using a fresh random source.
+     *
+     * @param difficulty sets how many people we place
+     */
 	public Mission(Difficulty difficulty) {
         this(difficulty, new Random());
     }
 
+    /**
+     * Builds a call with a supplied random source (handy for tests).
+     *
+     * @param difficulty sets how many people we place
+     * @param random     picks the layout and victim rooms
+     */
     public Mission(Difficulty difficulty, Random random) {
         this.difficulty = difficulty;
         this.totalPeople = difficulty.victimsToRescue();
@@ -59,6 +73,7 @@ public final class Mission {
     }
 
 
+    /** 6 Tanglewood Drive floorplan. */
     private void buildTanglewood() {
         Room right_foyer = add(new Room("east_foyer", "Front Foyer (East)", "Thick dark smoke is pouring out of the open front door behind you."));
         Room left_foyer = add(new Room("west_foyer", "Front Foyer (West)", "As you get further from the door the smoke gets thicker."));
@@ -75,7 +90,7 @@ public final class Mission {
         Room ensuite = add(new Room("ensuite", "En Suite Bathroom", "Smoke from the bed is pouring into the bathroom, you can hardly see."));
         Room basement = add(new Room("basement", "Basement", "The breaker is at the bottom of the stairs, it sends sparks everywhere."));
         
-        // Western wing — Nancy's room sits north of the bath so it does not collide with the master bedroom
+        // Western wing: Nancy's room sits north of the bath so it does not collide with the master bedroom
         linkBothWays(right_foyer, "west", left_foyer);
         linkBothWays(left_foyer, "south", hobby_room);
         linkBothWays(left_foyer, "west", main_bathroom);
@@ -97,6 +112,7 @@ public final class Mission {
         current = right_foyer;
     }
 
+    /** 13 Willow Street floorplan, including the basement square by the stairs. */
     private void buildWillow() {
         Room living_room = add(new Room("living_room", "Living Room", "Smoke pours of the open door behind you; infront of you is a burning couch."));
         Room gym = add(new Room("gym", "Gym", "The smoke is thick in the room, the treadmill is on fire."));
@@ -111,7 +127,7 @@ public final class Mission {
         Room basement_utility = add(new Room("basement_utility", "Basement Utility Room", "The utility room of the basement. The water heater is on fire; sparks fly from the breaker"));
         Room stairs = add(new Room("stairs", "Stairs", "The stairs leading down to the basement. The smoke is thick, you can hardly see the bottom."));
 
-        // First floor — gym off the living room so the stair/basement wing can sit west of the hall
+        // First floor: gym off the living room so the stair/basement wing can sit west of the hall
         linkBothWays(living_room, "north", kitchen);
         linkBothWays(living_room, "west", gym);
         linkBothWays(kitchen, "north", hallway_south);
@@ -130,6 +146,7 @@ public final class Mission {
         current = living_room;
     }
 
+    /** 42 Edgefield Road floorplan. */
     private void buildEdgefield() {
         Room hallway_south = add(new Room("hallway_south", "Southern Hallway", "Smoke pours of the open door behind you.The hallway is filled with smoke and heat."));
         Room hallway_mid = add(new Room("hallway_mid", "Central Hallway", "The further you move, the more smoke fills the air."));
@@ -155,19 +172,20 @@ public final class Mission {
         linkBothWays(kitchen, "west", utility);
         linkBothWays(kitchen, "north", bathroom);
         linkBothWays(hallway_north, "east", dining_room);
-        // East of dining — south of dining is the stair cell
+        // Garage sits east of dining; south of dining is already the stair cell
         linkBothWays(dining_room, "east", garage);
         linkBothWays(hallway_north, "north", attic);
 
         // Floorplan for the basement
         linkBothWays(hallway_mid, "east", stairs_down);
         linkBothWays(stairs_down, "south", basement);
-        // East so the back room does not collide with the entrance hallway
+        // Back room sits east of the basement so it does not collide with the entrance hallway
         linkBothWays(basement, "east", back_room);
         
         current = hallway_south;
     }
 
+    /** 10 Ridgeview Court floorplan. */
     private void buildRidgeview() {
         Room foyer = add(new Room("foyer", "Foyer", "A tight entryway. Alarm sirens wail overhead."));
         Room dining_room = add(new Room("dining_room", "Dining Room", "Smoke fills the air. The table is on fire, the ceiling creaks."));
@@ -200,6 +218,7 @@ public final class Mission {
         current = foyer;
     }
 
+    /** Nell's Diner floorplan. */
     private void buildDiner() {
         Room foyer = add(new Room("foyer", "Foyer", "Thick dark smoke curls from within the kitchen."));
         Room dining_area = add(new Room("dining_area", "Dining Area", "The tiles beneath your boots are slick with grease. The red seats are burning."));
@@ -245,6 +264,7 @@ public final class Mission {
         current = foyer;
     }
     
+    /** Grafton Drive floorplan with downstairs and upstairs wings. */
     private void buildGrafton() {
         Room foyer = add(new Room("foyer", "Front Foyer", "Thick dark smoke curls down the main staircase. Leaking out of the open front door behind you."));
         Room living = add(new Room("living", "Living Room", "A couch smolders near the fireplace. Visibility is low."));
@@ -265,7 +285,7 @@ public final class Mission {
         Room bedroom2 = add(new Room("bedroom2", "Child Bedroom", "A small bedroom with a single bed. Toys are scattered across the floor."));
         Room staircase = add(new Room("staircase", "Staircase", "The staircase leading down to the first floor. The smoke is thick, you can hardly see."));
 
-        // Downstairs — stair climbs east from the dining room so the upper floor can continue east
+        // Downstairs: stair climbs east from the dining room so the upper floor can continue east
         linkBothWays(foyer, "north", diningwest);
         linkBothWays(foyer, "west", living);
         linkBothWays(foyer, "south", workroom);
@@ -290,10 +310,11 @@ public final class Mission {
         current = foyer;
     }
 
-    // Random person placement
-    
+    /**
+     * Drops victims into random rooms that are not the entrance.
+     * A room can hold more than one person.
+     */
     private void placePeopleRandomly(Random random) {
-        // Gather all rooms except the entrance room so victims aren't at the front door
         List<Room> candidateRooms = new ArrayList<>();
         for (Room room : rooms.values()) {
             if (!room.id().equals(current.id())) {
@@ -307,33 +328,41 @@ public final class Mission {
         }
     }
 
-    // Navigation and gameplay helpers
-
+    /** @return the room the player is standing in */
     public Room current() {
         return current;
     }
 
+    /** @return address style name for this call */
     public String layoutName() {
         return layoutName;
     }
 
+    /** @return difficulty this mission was built for */
     public Difficulty difficulty() {
         return difficulty;
     }
 
+    /** @return how many rooms are on this floorplan */
     public int roomCount() {
         return rooms.size();
     }
 
+    /** @return how many people were trapped at the start of the call */
     public int totalPeople() {
         return totalPeople;
     }
 
+    /** @return how many people are still in the current room */
     public int peopleInCurrentRoom() {
         return peopleByRoom.getOrDefault(current.id(), 0);
     }
 
-    /** Removes 1 victim from the current room, returning true if someone was rescued. */
+    /**
+     * Removes one victim from the current room.
+     *
+     * @return {@code true} if someone was here to rescue
+     */
     public boolean rescuePeopleInCurrentRoom() {
         int count = peopleInCurrentRoom();
         if (count <= 0) {
@@ -347,6 +376,7 @@ public final class Mission {
         return true;
     }
 
+    /** @return how many people are still somewhere in the building */
     public int remainingPeople() {
         int remaining = 0;
         for (int count : peopleByRoom.values()) {
@@ -355,10 +385,21 @@ public final class Mission {
         return remaining;
     }
 
+    /**
+     * One step toward the entrance from the current room.
+     *
+     * @return a compass word, or {@code null} when we are already at the door
+     */
     public String directionToExit() {
         return exitDirections.get(current.id());
     }
 
+    /**
+     * Moves through an exit if that direction exists.
+     *
+     * @param direction compass word such as {@code north}
+     * @return {@code true} when the move succeeded
+     */
     public boolean go(String direction) {
         String nextId = current.exits().get(direction);
         if (nextId == null) {
@@ -368,13 +409,19 @@ public final class Mission {
         return true;
     }
 
-    // Helpers for constructing layouts
-    
+    /** Registers a room on this mission and returns it for wiring. */
     private Room add(Room room) {
         rooms.put(room.id(), room);
         return room;
     }
 
+    /**
+     * Links two rooms both ways.
+     *
+     * @param a              room we are leaving
+     * @param directionFromA direction from {@code a} toward {@code b}
+     * @param b              room we reach
+     */
     private void linkBothWays(Room a, String directionFromA, Room b) {
         a.link(directionFromA, b.id());
         b.link(oppositeDirection(directionFromA), a.id());
@@ -399,6 +446,7 @@ public final class Mission {
         }
     }
 
+    /** @return the opposite compass word */
     private static String oppositeDirection(String direction) {
         switch (direction) {
             case "north": return "south";

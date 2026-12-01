@@ -3,11 +3,18 @@ package firehouse;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Station layout and gear placement for the pre-dispatch search. */
+/**
+ * Station layout for the gear up at the start of a shift.
+ * The bay is the entrance, and each required gear piece sits in its own room.
+ */
 public final class FireStation {
     private final Map<String, Room> rooms = new LinkedHashMap<>();
     private Room current;
 
+    /**
+     * Builds the five room station, wires the doors, and drops gear in place.
+     * We start the player in the apparatus bay.
+     */
     public FireStation() {
         Room bay = add(new Room("bay", "Apparatus Bay",
                 "The truck bay. Hoses hang on the wall. The engine waits with its doors shut."));
@@ -37,10 +44,17 @@ public final class FireStation {
         current = bay;
     }
 
+    /** @return the room the player is standing in */
     public Room current() {
         return current;
     }
 
+    /**
+     * Moves through an exit if that direction exists from the current room.
+     *
+     * @param direction compass word such as {@code north}
+     * @return {@code true} when the move succeeded
+     */
     public boolean go(String direction) {
         String nextId = current.exits().get(direction);
         if (nextId == null) {
@@ -50,15 +64,23 @@ public final class FireStation {
         return true;
     }
 
+    /**
+     * Tries to take gear from the current room.
+     *
+     * @param gear item the player asked for
+     * @return the gear when it was here, otherwise {@code null}
+     */
     public Gear take(Gear gear) {
         return current.take(gear);
     }
 
+    /** Registers a room in the station map and returns it for chaining. */
     private Room add(Room room) {
         rooms.put(room.id(), room);
         return room;
     }
 
+    /** One way link used while we build matching return doors by hand. */
     private static void connect(Room from, String direction, Room to) {
         from.link(direction, to.id());
     }

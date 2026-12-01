@@ -3,13 +3,19 @@ package firehouse;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/** Station layout and gear placement for the post-dispatch rescue. */
+/**
+ * Burning station layout for the final call of the shift.
+ * Every room starts on fire. The player has to douse them all and leave from the bay.
+ */
 public final class EndFireStation {
     private final Map<String, Room> rooms = new LinkedHashMap<>();
     private Room current;
 
+    /**
+     * Builds the expanded station floorplan with every room burning.
+     * Hallways run through the locker so the map stays continuous.
+     */
     public EndFireStation() {
-        
         Room bay = add(new Room("bay", "Apparatus Bay",
                 "The truck bay. Hoses hang on the wall, smoldering. Sirens wail."));
         Room locker = add(new Room("locker", "Locker Room",
@@ -38,7 +44,7 @@ public final class EndFireStation {
                 "A small living area with a couch and TV. The TV is playing static."));
         Room sleeping = add(new Room("sleeping", "Sleeping Quarters",
                 "A small sleeping area with bunk beds. The smoke is thick, the air is hot and heavy."));
-        
+
         bay.determineOnFire(true);
         locker.determineOnFire(true);
         office.determineOnFire(true);
@@ -72,10 +78,17 @@ public final class EndFireStation {
         current = bay;
     }
 
+    /** @return the room the player is standing in */
     public Room current() {
         return current;
     }
 
+    /**
+     * Moves through an exit if that direction exists from the current room.
+     *
+     * @param direction compass word such as {@code north}
+     * @return {@code true} when the move succeeded
+     */
     public boolean go(String direction) {
         String nextId = current.exits().get(direction);
         if (nextId == null) {
@@ -85,25 +98,36 @@ public final class EndFireStation {
         return true;
     }
 
+    /**
+     * Tries to take gear from the current room.
+     * The end station does not place gear, so this usually returns {@code null}.
+     *
+     * @param gear item the player asked for
+     * @return the gear when it was here, otherwise {@code null}
+     */
     public Gear take(Gear gear) {
         return current.take(gear);
     }
 
+    /** Registers a room and returns it for wiring. */
     private Room add(Room room) {
         rooms.put(room.id(), room);
         return room;
     }
 
-    private static void connect(Room from, String direction, Room to) {
-        from.link(direction, to.id());
-    }
-
-     /** Links room a to room b using the direction FROM room A. */
+    /**
+     * Links two rooms both ways.
+     *
+     * @param a               room we are leaving
+     * @param directionFromA  direction from {@code a} toward {@code b}
+     * @param b               room we reach
+     */
     private static void linkBothWays(Room a, String directionFromA, Room b) {
         a.link(directionFromA, b.id());
         b.link(oppositeDirection(directionFromA), a.id());
     }
 
+    /** @return the opposite compass word */
     private static String oppositeDirection(String direction) {
         switch (direction) {
             case "north": return "south";
@@ -114,10 +138,16 @@ public final class EndFireStation {
         }
     }
 
+    /**
+     * Puts out the fire in the current room.
+     *
+     * @return {@code true} if there was a fire to douse
+     */
     public boolean douseCurrentRoom() {
         return current.douse();
     }
 
+    /** @return how many rooms are still burning */
     public int burningRoomCount() {
         int count = 0;
         for (Room room : rooms.values()) {
@@ -128,6 +158,7 @@ public final class EndFireStation {
         return count;
     }
 
+    /** @return {@code true} when every room is clear */
     public boolean allRoomsDoused() {
         return burningRoomCount() == 0;
     }

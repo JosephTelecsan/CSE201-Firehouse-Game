@@ -1,11 +1,12 @@
 /**
- * SVG map renderer — fire-escape style.
- * Rooms already sit on a continuous grid (see maps.js); every exit is a
- * straight neighbor link. No elbows or “teleport” curves.
+ * SVG map renderer in fire-escape style.
+ * Rooms already sit on a continuous grid (see maps.js). Every exit is a
+ * straight neighbor link. No elbows or teleport curves.
  *
- * window.FirehouseMapView.render(svgElement, { current, rooms })
+ * Call window.FirehouseMapView.render(svgElement, { current, rooms }).
  */
 (function () {
+  /** Redraws when the map panel changes size so the layout keeps filling the box. */
   function ensureResizeHook(mapEl) {
     if (mapEl._firehouseResize) return;
     mapEl._firehouseResize = new ResizeObserver(() => {
@@ -14,6 +15,11 @@
     mapEl._firehouseResize.observe(mapEl);
   }
 
+  /**
+   * Clears and redraws the SVG to fit the element box.
+   * @param {SVGElement} mapEl target svg
+   * @param {{ current: string|null, rooms: Array }} ui room list from FirehouseGame.uiRooms
+   */
   function render(mapEl, ui) {
     mapEl._firehouseUi = ui;
     ensureResizeHook(mapEl);
@@ -54,6 +60,7 @@
       maxX = Math.max(maxX, p.x);
       maxY = Math.max(maxY, p.y);
     }
+    // Small empty margin so edge labels are not clipped.
     minX -= 0.75;
     minY -= 0.75;
     maxX += 0.75;
@@ -64,6 +71,7 @@
     const padX = boxW * 0.04;
     const padY = boxH * 0.04;
     const labelRoom = 22;
+    // Pick the largest cell size that still fits the panel.
     const cell = Math.min(
       (boxW - padX * 2) / spanX,
       (boxH - padY * 2 - labelRoom) / spanY
@@ -90,6 +98,7 @@
       return !!(aToB || bToA);
     }
 
+    // Draw each real exit once as a straight line.
     const drawn = new Set();
     for (const room of rooms) {
       for (const next of Object.values(room.exits || {})) {
@@ -132,7 +141,7 @@
       label.setAttribute("font-size", String(fontSize));
       const maxChars = Math.max(8, Math.floor(cell / (fontSize * 0.55)));
       label.textContent =
-        room.name.length > maxChars ? room.name.slice(0, maxChars - 1) + "…" : room.name;
+        room.name.length > maxChars ? room.name.slice(0, maxChars - 1) + "..." : room.name;
       g.appendChild(label);
 
       if (room.people > 0) {
