@@ -467,7 +467,68 @@
     });
     document.getElementById("restart").disabled = false;
     document.querySelector('#cmdForm button[type="submit"]').disabled = false;
-    renderMap({ current: state.map ? state.map.current : null, rooms: uiRooms() });
+    renderMap({
+      current: state.map ? state.map.current : null,
+      entrance: state.map ? state.map.entrance : null,
+      rooms: uiRooms(),
+    });
+  }
+
+  /** Place rooms on a grid from the entrance; nudge when two rooms claim the same cell. */
+  function layoutRooms(rooms, originId) {
+    const byId = Object.fromEntries(rooms.map((r) => [r.id, r]));
+    const start = (originId && byId[originId]) ? originId : rooms[0].id;
+    const delta = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
+    const pos = {};
+    const occupied = new Set();
+    const cellKey = (x, y) => x + "," + y;
+
+    function claimFree(x, y, pdx, pdy) {
+      if (!occupied.has(cellKey(x, y))) return { x, y };
+      let cx = x;
+      let cy = y;
+      const stepX = pdx === 0 && pdy === 0 ? 1 : pdx;
+      const stepY = pdx === 0 && pdy === 0 ? 0 : pdy;
+      for (let i = 0; i < 16; i++) {
+        cx += stepX;
+        cy += stepY;
+        if (!occupied.has(cellKey(cx, cy))) return { x: cx, y: cy };
+      }
+      for (let r = 1; r < 24; r++) {
+        for (let dx = -r; dx <= r; dx++) {
+          for (let dy = -r; dy <= r; dy++) {
+            if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+            const nx = x + dx;
+            const ny = y + dy;
+            if (!occupied.has(cellKey(nx, ny))) return { x: nx, y: ny };
+          }
+        }
+      }
+      return { x: x + occupied.size + 1, y };
+    }
+
+    pos[start] = { x: 0, y: 0 };
+    occupied.add(cellKey(0, 0));
+    const q = [start];
+    const dirOrder = ["north", "east", "south", "west"];
+    while (q.length) {
+      const id = q.shift();
+      const room = byId[id];
+      if (!room) continue;
+      const seenDirs = new Set();
+      for (const dir of dirOrder.concat(Object.keys(room.exits || {}))) {
+        if (seenDirs.has(dir)) continue;
+        seenDirs.add(dir);
+        const next = room.exits[dir];
+        if (!next || pos[next]) continue;
+        const d = delta[dir] || [1, 0];
+        const spot = claimFree(pos[id].x + d[0], pos[id].y + d[1], d[0], d[1]);
+        pos[next] = spot;
+        occupied.add(cellKey(spot.x, spot.y));
+        q.push(next);
+      }
+    }
+    return pos;
   }
 
   function renderMap(ui) {
@@ -482,27 +543,16 @@
       return;
     }
     const byId = Object.fromEntries(rooms.map((r) => [r.id, r]));
-    const start = ui.current && byId[ui.current] ? ui.current : rooms[0].id;
-    const pos = { [start]: { x: 0, y: 0 } };
-    const q = [start];
-    const delta = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
-    while (q.length) {
-      const id = q.shift();
-      const room = byId[id];
-      if (!room) continue;
-      for (const [dir, next] of Object.entries(room.exits || {})) {
-        if (pos[next]) continue;
-        const d = delta[dir] || [1, 0];
-        pos[next] = { x: pos[id].x + d[0], y: pos[id].y + d[1] };
-        q.push(next);
-      }
-    }
+    const origin = (ui.entrance && byId[ui.entrance]) ? ui.entrance
+      : (ui.current && byId[ui.current]) ? ui.current
+      : rooms[0].id;
+    const pos = layoutRooms(rooms, origin);
     let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     for (const p of Object.values(pos)) {
       minX = Math.min(minX, p.x); minY = Math.min(minY, p.y);
       maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y);
     }
-    const pad = 36, cell = 64;
+    const pad = 40, cell = 70;
     const width = Math.max(1, maxX - minX) * cell + pad * 2;
     const height = Math.max(1, maxY - minY) * cell + pad * 2;
     mapEl.setAttribute("viewBox", `0 0 ${width} ${height}`);
