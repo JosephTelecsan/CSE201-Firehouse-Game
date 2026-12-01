@@ -1,5 +1,9 @@
 # Compiled class file
 *.class
+out/
+
+# Spec / elicitation PDFs (local reference only)
+*.pdf
 
 # Log file
 *.log
