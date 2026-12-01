@@ -75,13 +75,13 @@ public final class Mission {
         Room ensuite = add(new Room("ensuite", "En Suite Bathroom", "Smoke from the bed is pouring into the bathroom, you can hardly see."));
         Room basement = add(new Room("basement", "Basement", "The breaker is at the bottom of the stairs, it sends sparks everywhere."));
         
-        // Floorplan for the western part of the map
+        // Western wing — Nancy's room sits north of the bath so it does not collide with the master bedroom
         linkBothWays(right_foyer, "west", left_foyer);
         linkBothWays(left_foyer, "south", hobby_room);
         linkBothWays(left_foyer, "west", main_bathroom);
-        linkBothWays(left_foyer, "north", nancys_room);
-        
-        // Floorplan for the nothern part of the map
+        linkBothWays(main_bathroom, "north", nancys_room);
+
+        // Northern wing
         linkBothWays(right_foyer, "north", living_room);
         linkBothWays(living_room, "west", master_bedroom);
         linkBothWays(master_bedroom, "north", ensuite);
@@ -111,22 +111,20 @@ public final class Mission {
         Room basement_utility = add(new Room("basement_utility", "Basement Utility Room", "The utility room of the basement. The water heater is on fire; sparks fly from the breaker"));
         Room stairs = add(new Room("stairs", "Stairs", "The stairs leading down to the basement. The smoke is thick, you can hardly see the bottom."));
 
-        // Floorplan for the southern half of the first floor
+        // First floor — gym off the living room so the stair/basement wing can sit west of the hall
         linkBothWays(living_room, "north", kitchen);
-        linkBothWays(kitchen, "west", gym);
+        linkBothWays(living_room, "west", gym);
         linkBothWays(kitchen, "north", hallway_south);
         linkBothWays(hallway_south, "east", bathroom);
         linkBothWays(hallway_south, "west", stairs);
-
-        // Floorplan for the northern half of the first floor
         linkBothWays(hallway_south, "north", hallway_north);
         linkBothWays(hallway_north, "east", studio);
         linkBothWays(hallway_north, "west", master_bedroom);
 
-        // Floorplan for the basement
+        // Basement forms a square under/ beside the stairs (cardinal-consistent)
         linkBothWays(basement_living_room, "north", stairs);
         linkBothWays(stairs, "west", basement_utility);
-        linkBothWays(basement_living_room, "east", basement_bar);
+        linkBothWays(basement_living_room, "west", basement_bar);
         linkBothWays(basement_bar, "north", basement_utility);
 
         current = living_room;
@@ -157,13 +155,15 @@ public final class Mission {
         linkBothWays(kitchen, "west", utility);
         linkBothWays(kitchen, "north", bathroom);
         linkBothWays(hallway_north, "east", dining_room);
-        linkBothWays(dining_room, "south", garage);
+        // East of dining — south of dining is the stair cell
+        linkBothWays(dining_room, "east", garage);
         linkBothWays(hallway_north, "north", attic);
 
         // Floorplan for the basement
         linkBothWays(hallway_mid, "east", stairs_down);
         linkBothWays(stairs_down, "south", basement);
-        linkBothWays(basement, "west", back_room);
+        // East so the back room does not collide with the entrance hallway
+        linkBothWays(basement, "east", back_room);
         
         current = hallway_south;
     }
@@ -219,22 +219,24 @@ public final class Mission {
         Room womens_bathroom = add(new Room("womens_bathroom", "Women's Bathroom", "The bathroom is filled with smoke and heat. The mirror is cracked and the tiles are stained."));
         Room mens_bathroom = add(new Room("mens_bathroom", "Men's Bathroom", "The bathroom is filled with smoke and heat. The mirror is cracked and the tiles are stained."));
 
-        // Customer area floorplan
+        // Customer side
         linkBothWays(foyer, "north", dining_area);
         linkBothWays(dining_area, "east", counter_area);
-        linkBothWays(dining_area, "north", hallway_south);
-        linkBothWays(hallway_south, "north", hallway_north);
-        linkBothWays(hallway_south, "south", womens_bathroom);
-        linkBothWays(hallway_north, "east", mens_bathroom);
-        linkBothWays(hallway_south, "east", staff_hallway_west);
         linkBothWays(counter_area, "north", kitchen);
-
-        // Staff area floorplan
         linkBothWays(kitchen, "north", storage);
         linkBothWays(storage, "east", walk_in);
+
+        // Staff hallway runs west from the kitchen to the guest bathrooms
         linkBothWays(kitchen, "west", staff_hallway_east);
         linkBothWays(staff_hallway_east, "west", staff_hallway_middle);
         linkBothWays(staff_hallway_middle, "west", staff_hallway_west);
+        linkBothWays(staff_hallway_west, "west", hallway_south);
+        linkBothWays(hallway_south, "north", hallway_north);
+        linkBothWays(hallway_south, "south", womens_bathroom);
+        linkBothWays(hallway_north, "west", mens_bathroom);
+
+        // Rooms off the staff hallway
+        linkBothWays(dining_area, "north", staff_hallway_east);
         linkBothWays(staff_hallway_middle, "north", break_room);
         linkBothWays(staff_hallway_east, "north", managers_office);
         linkBothWays(staff_hallway_west, "north", staff_bathroom);
@@ -263,20 +265,20 @@ public final class Mission {
         Room bedroom2 = add(new Room("bedroom2", "Child Bedroom", "A small bedroom with a single bed. Toys are scattered across the floor."));
         Room staircase = add(new Room("staircase", "Staircase", "The staircase leading down to the first floor. The smoke is thick, you can hardly see."));
 
-        // Downstairs floor plan
+        // Downstairs — stair climbs east from the dining room so the upper floor can continue east
         linkBothWays(foyer, "north", diningwest);
         linkBothWays(foyer, "west", living);
+        linkBothWays(foyer, "south", workroom);
         linkBothWays(living, "north", kitchen);
         linkBothWays(kitchen, "north", utility);
         linkBothWays(kitchen, "east", diningwest);
         linkBothWays(diningwest, "east", diningeast);
         linkBothWays(diningeast, "north", library);
-        linkBothWays(diningeast, "east", downstairsbath);
-        linkBothWays(diningeast, "south", workroom);
-        linkBothWays(foyer, "east", staircase);
+        linkBothWays(utility, "east", downstairsbath);
+        linkBothWays(diningeast, "east", staircase);
         linkBothWays(staircase, "east", upstairssouth);
-        
-        // Upstairs floor plan
+
+        // Upstairs continues east of the staircase
         linkBothWays(upstairs, "north", masterbath);
         linkBothWays(upstairs, "west", masterbed);
         linkBothWays(upstairs, "east", upstairseast);

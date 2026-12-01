@@ -54,12 +54,14 @@ public final class EndFireStation {
         living.determineOnFire(true);
         sleeping.determineOnFire(true);
 
+        // Bay cross, then a continuous hallway row through the locker
         linkBothWays(bay, "north", locker);
         linkBothWays(bay, "east", office);
         linkBothWays(bay, "west", supply);
         linkBothWays(bay, "south", kitchen);
         linkBothWays(supply, "north", hallwaywest);
-        linkBothWays(hallwaywest, "east", hallwayeast);
+        linkBothWays(hallwaywest, "east", locker);
+        linkBothWays(locker, "east", hallwayeast);
         linkBothWays(hallwaywest, "north", bathroom);
         linkBothWays(bathroom, "west", showers);
         linkBothWays(hallwaywest, "west", laundry);
