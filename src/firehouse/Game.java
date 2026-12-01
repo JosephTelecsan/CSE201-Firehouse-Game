@@ -114,7 +114,7 @@ public final class Game {
     	Mission mission = new Mission(difficulty);
     	ShiftTimer scenarioTimer = new ShiftTimer(difficulty.scenarioLimitMinutes());
     	
-    	text.println("");
+        text.println("");
     	text.println("!!!DISPATCH CALL!!!");
     	text.println("Structure: " + mission.layoutName());
     	text.println("Reports indicate " + mission.totalPeople() + " people trapped inside.");

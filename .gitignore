@@ -1,8 +1,8 @@
-# Compiled class file
+# Compiled class files / build output
 *.class
 out/
 
-# Spec / elicitation PDFs (local reference only)
+# Local reference PDFs
 *.pdf
 
 # Log file
@@ -14,7 +14,7 @@ out/
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
-# Package Files #
+# Package Files
 *.jar
 *.war
 *.nar
@@ -23,8 +23,13 @@ out/
 *.tar.gz
 *.rar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# VM crash logs
 hs_err_pid*
 replay_pid*
-tools/tweego/
-*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
