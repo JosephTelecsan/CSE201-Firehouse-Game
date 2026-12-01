@@ -1,5 +1,5 @@
-/* Layout definitions ported from the Java game. */
-window.FirehouseMaps = (() => {
+﻿/* Layout definitions ported from the Java game. Loaded as Twine/SugarCube story JavaScript. */
+setup.Maps = (() => {
   const OPP = { north: "south", south: "north", east: "west", west: "east" };
 
   function room(id, name, description, extras = {}) {
