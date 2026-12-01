@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Firehouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Bebas+Neue&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/game.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <p class="brand" id="brand">Firehouse</p>
+      <div class="status" id="status-bar">Shift desk</div>
+    </header>
+
+    <main class="layout">
+      <section class="panel passage-panel" aria-live="polite">
+        <div id="passage" class="passage"></div>
+        <div id="event-log" class="event-log" aria-live="polite"></div>
+        <div id="actions" class="actions" aria-label="Available commands"></div>
+      </section>
+
+      <aside class="panel map-panel" aria-label="Scene map">
+        <h2 id="map-title">Map</h2>
+        <div class="map-legend">
+          <span><i class="swatch here"></i>You</span>
+          <span><i class="swatch seen"></i>Visited</span>
+          <span><i class="swatch fire"></i>On fire</span>
+          <span><i class="swatch victim"></i>Victim</span>
+          <span><i class="swatch loot"></i>Gear</span>
+        </div>
+        <div id="map"></div>
+      </aside>
+    </main>
+
+    <p class="footer-note">Twine-style web build · click the command links · each action costs 1 minute</p>
+  </div>
+
+  <script src="js/maps.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
