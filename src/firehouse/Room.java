@@ -12,11 +12,13 @@ public final class Room {
     private final String description;
     private final Map<String, String> exits = new LinkedHashMap<>();
     private final Set<Gear> gearHere = new LinkedHashSet<>();
+    private boolean onFire = false;
 
     public Room(String id, String name, String description) {
         this.id = id;
         this.name = name;
         this.description = description;
+        this.onFire = false;
     }
 
     public String id() {
@@ -49,5 +51,22 @@ public final class Room {
 
     public Set<Gear> gearHere() {
         return Collections.unmodifiableSet(gearHere);
+    }
+
+    public boolean determineOnFire(boolean onFire) {
+        this.onFire = onFire;
+        return onFire;
+    }
+
+    public boolean isOnFire() {
+        return onFire;
+    }
+
+    public boolean douse(){
+        if (!onFire) {
+            return false;
+        }
+        onFire = false;
+        return true;
     }
 }

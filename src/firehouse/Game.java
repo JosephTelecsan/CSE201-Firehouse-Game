@@ -81,24 +81,36 @@ public final class Game {
         text.println("Find your gear in the firehouse before you embark.");
         text.println("Type help for commands.");
         boolean embarked = runFirehouse(difficulty, timer);
-        if (embarked && !timer.isExpired()) {
-            runMission(difficulty, timer);
-            runMission(difficulty, timer);
-            runMission(difficulty, timer);
+        if (!embarked || timer.isExpired()) {
+            return;
+        }
 
-            int used = difficulty.shiftMinutes() - timer.remainingMinutes();
-            int score = 100 * timer.remainingMinutes() / difficulty.shiftMinutes();
-            text.println("SHIFT FINISHED!");
-            text.println("Difficulty: " + difficulty.label());
-            text.println("Minutes used: " + used + " / " + difficulty.shiftMinutes());
-            text.println("Final score: " + score + "%");
-            if (highScores.record(difficulty, score)) {
-                text.println("New " + difficulty.label() + " high score!");
+        for (int call = 1; call <= 3; call++) {
+            if (!runMission(difficulty, timer)) {
+                return;
             }
+            if (timer.isExpired()) {
+                return;
+            }
+        }
+
+        if (!runEndFireStation(difficulty, timer) || timer.isExpired()) {
+            return;
+        }
+
+        int used = difficulty.shiftMinutes() - timer.remainingMinutes();
+        int score = 100 * timer.remainingMinutes() / difficulty.shiftMinutes();
+        text.println("");
+        text.println("SHIFT FINISHED!");
+        text.println("Difficulty: " + difficulty.label());
+        text.println("Minutes used: " + used + " / " + difficulty.shiftMinutes());
+        text.println("Final score: " + score + "%");
+        if (highScores.record(difficulty, score)) {
+            text.println("New " + difficulty.label() + " high score!");
         }
     }
     
-    private void runMission(Difficulty difficulty, ShiftTimer timer) {
+    private boolean runMission(Difficulty difficulty, ShiftTimer timer) {
     	Mission mission = new Mission(difficulty);
     	ShiftTimer scenarioTimer = new ShiftTimer(difficulty.scenarioLimitMinutes());
     	
@@ -133,7 +145,7 @@ public final class Game {
 
             if (timer.isExpired() || scenarioTimer.isExpired()) {
                 text.println("Mission failed. The fire overwhelmed the structure before you could finish.");
-                return;
+                return false;
             }
 
             if (command.equals("help")) {
@@ -142,7 +154,7 @@ public final class Game {
             }
             if (command.equals("quit") || command.equals("exit")) {
                 text.println("You aborted the rescue.");
-                return;
+                return false;
             }
             if (command.equals("look") || command.equals("l")) {
                 lookHouse(mission);
@@ -171,13 +183,15 @@ public final class Game {
                 } else {
                     text.println("Mission complete! All " + mission.totalPeople()
                             + " people rescued with " + timer.remainingMinutes() + " shift min remaining.");
-                    return;
+                    return true;
                 }
                 continue;
             }
 
             text.println("Unknown command. Type help for options.");
         }
+        text.println("Mission failed. The fire overwhelmed the structure before you could finish.");
+        return false;
     }
 
     private void lookHouse(Mission mission) {
@@ -404,5 +418,114 @@ public final class Game {
         text.println("Still need: " + inventory.missingSummary());
         text.println("Difficulty: " + difficulty.label());
         text.println("Time remaining: " + timer.remainingMinutes() + " min");
+    }
+
+    private boolean runEndFireStation(Difficulty difficulty, ShiftTimer timer) {
+        EndFireStation station = new EndFireStation();
+        String entranceId = station.current().id();
+
+        text.println("");
+        text.println("!!!RADIO CALL!!!");
+        text.println("The firehouse is on fire! Return to the station and make sure every room is out.");
+        text.println("Difficulty: " + difficulty.label()
+                + ". Shift time remaining: " + timer.remainingMinutes() + " min.");
+        text.println("Type douse in each burning room, then leave from the entrance.");
+        text.println("");
+        lookEndStation(station);
+
+        while (!timer.isExpired()) {
+            String command = text.readCommand("> ");
+            if (command.isEmpty()) {
+                continue;
+            }
+            text.println("");
+            text.println("*******************************************");
+            timer.spendCommand();
+            if (timer.isExpired()) {
+                text.println("Shift failed. Time ran out.");
+                return false;
+            }
+
+            if (command.equals("help")) {
+                text.println("Commands: look, go <direction>, douse, leave, help, quit");
+                text.println("Rooms still on fire: " + station.burningRoomCount());
+                text.println("Difficulty: " + difficulty.label());
+                text.println("Time remaining: " + timer.remainingMinutes() + " min");
+                continue;
+            }
+            if (command.equals("quit") || command.equals("exit")) {
+                text.println("You left the shift.");
+                return false;
+            }
+            if (command.equals("look") || command.equals("l")) {
+                lookEndStation(station);
+                continue;
+            }
+            if (command.startsWith("go ") || command.startsWith("move ")) {
+                moveEndStation(station, command.substring(command.indexOf(' ') + 1).trim());
+                continue;
+            }
+            if (normalizeDirection(command) != null) {
+                moveEndStation(station, command);
+                continue;
+            }
+            if (command.equals("douse")) {
+                if (station.douseCurrentRoom()) {
+                    int remaining = station.burningRoomCount();
+                    text.println("You doused the flames in " + station.current().name() + ".");
+                    if (remaining == 0) {
+                        text.println("Every room is doused! Head back to the entrance and type leave.");
+                    } else {
+                        text.println(remaining + " room(s) still on fire.");
+                    }
+                } else {
+                    text.println(station.current().name() + " is already doused.");
+                }
+                continue;
+            }
+            if (command.equals("leave")) {
+                if (!station.current().id().equals(entranceId)) {
+                    text.println("Return to the entrance before leaving.");
+                } else if (!station.allRoomsDoused()) {
+                    text.println("You cannot leave yet, there are still "
+                            + station.burningRoomCount() + " room(s) on fire!");
+                } else {
+                    text.println("All rooms doused and you made it out with "
+                            + timer.remainingMinutes() + " shift min remaining!");
+                    return true;
+                }
+                continue;
+            }
+
+            text.println("Unknown command. Type help for options.");
+        }
+        text.println("Shift failed. Time ran out.");
+        return false;
+    }
+
+    private void lookEndStation(EndFireStation station) {
+        Room room = station.current();
+        text.println(room.name() + (room.isOnFire() ? " [ON FIRE]" : " [DOUSED]"));
+        text.println(room.description());
+
+        StringBuilder exits = new StringBuilder("Exits: ");
+        boolean firstExit = true;
+        for (String direction : room.exits().keySet()) {
+            if (!firstExit) {
+                exits.append(", ");
+            }
+            exits.append(direction);
+            firstExit = false;
+        }
+        text.println(exits.toString());
+    }
+
+    private void moveEndStation(EndFireStation station, String rawDirection) {
+        String direction = normalizeDirection(rawDirection);
+        if (direction == null || !station.go(direction)) {
+            text.println("You cannot go that way.");
+            return;
+        }
+        lookEndStation(station);
     }
 }

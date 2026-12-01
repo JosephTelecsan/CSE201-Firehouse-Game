@@ -1,9 +1,9 @@
 package firehouse;
 
 public enum Difficulty {
-    EASY("Easy", 120, 35, 2),
-    NORMAL("Normal", 100, 30, 3),
-    HARD("Hard", 80, 25, 4);
+    EASY("Easy", 180, 50, 2),
+    NORMAL("Normal", 150, 40, 3),
+    HARD("Hard", 120, 35, 4);
 
     private final String label;
     private final int shiftMinutes;
