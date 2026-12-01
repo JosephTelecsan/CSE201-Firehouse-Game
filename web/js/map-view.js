@@ -3,6 +3,9 @@
  * Rooms already sit on a continuous grid (see maps.js). Every exit is a
  * straight neighbor link. No elbows or teleport curves.
  *
+ * game.js only passes visited rooms plus rooms you can see from them.
+ * Unvisited rooms are drawn dim and labeled "?".
+ *
  * Call window.FirehouseMapView.render(svgElement, { current, rooms }).
  */
 (function () {
@@ -98,12 +101,15 @@
       return !!(aToB || bToA);
     }
 
-    // Draw each real exit once as a straight line.
+    // Draw a door line only when we have stood in at least one end (we saw that exit).
     const drawn = new Set();
     for (const room of rooms) {
       for (const next of Object.values(room.exits || {})) {
         const key = room.id < next ? `${room.id}::${next}` : `${next}::${room.id}`;
         if (drawn.has(key) || !pos[room.id] || !pos[next] || !areLinked(room.id, next)) continue;
+        const aRoom = byId[room.id];
+        const bRoom = byId[next];
+        if (!(aRoom && aRoom.visited) && !(bRoom && bRoom.visited)) continue;
         drawn.add(key);
         const a = xy(room.id);
         const b = xy(next);
@@ -125,26 +131,44 @@
       const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
       const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
       const here = room.id === ui.current;
+      const known = !!room.visited;
       circle.setAttribute("cx", p.x);
       circle.setAttribute("cy", p.y);
       circle.setAttribute("r", String(here ? nodeR * 1.25 : nodeR));
-      circle.setAttribute("fill", here ? "#ff3b00" : room.onFire ? "#8a1808" : "#3a120c");
-      circle.setAttribute("stroke", here ? "#ffb347" : room.onFire ? "#ff5a1f" : "#6a2418");
-      circle.setAttribute("stroke-width", here ? "3" : "2");
+      if (here) {
+        circle.setAttribute("fill", "#ff3b00");
+        circle.setAttribute("stroke", "#ffb347");
+        circle.setAttribute("stroke-width", "3");
+      } else if (!known) {
+        // Seen through a door but never entered.
+        circle.setAttribute("fill", "#1a0a08");
+        circle.setAttribute("stroke", "#5a3028");
+        circle.setAttribute("stroke-width", "2");
+        circle.setAttribute("stroke-dasharray", "3 3");
+      } else if (room.onFire) {
+        circle.setAttribute("fill", "#8a1808");
+        circle.setAttribute("stroke", "#ff5a1f");
+        circle.setAttribute("stroke-width", "2");
+      } else {
+        circle.setAttribute("fill", "#3a120c");
+        circle.setAttribute("stroke", "#6a2418");
+        circle.setAttribute("stroke-width", "2");
+      }
       g.appendChild(circle);
 
       const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
       label.setAttribute("x", p.x);
       label.setAttribute("y", p.y + nodeR + fontSize + 2);
       label.setAttribute("text-anchor", "middle");
-      label.setAttribute("fill", "#ffd2b8");
+      label.setAttribute("fill", known ? "#ffd2b8" : "#8a5a4a");
       label.setAttribute("font-size", String(fontSize));
       const maxChars = Math.max(8, Math.floor(cell / (fontSize * 0.55)));
+      const title = room.name || "?";
       label.textContent =
-        room.name.length > maxChars ? room.name.slice(0, maxChars - 1) + "..." : room.name;
+        title.length > maxChars ? title.slice(0, maxChars - 1) + "..." : title;
       g.appendChild(label);
 
-      if (room.people > 0) {
+      if (known && room.people > 0) {
         const mark = document.createElementNS("http://www.w3.org/2000/svg", "text");
         mark.setAttribute("x", p.x);
         mark.setAttribute("y", p.y + fontSize * 0.35);

@@ -35,9 +35,26 @@
       people: {},
       layoutName: "",
       callsDone: 0,
+      /** Room ids the player has stepped into on the current map. */
+      visited: new Set(),
       scores: JSON.parse(localStorage.getItem("firehouseScores") || "{}"),
       log: [],
     };
+  }
+
+  /** Marks the current room as explored (and seeds visited when a scene starts). */
+  function markVisited(state, roomId) {
+    if (!state.visited) state.visited = new Set();
+    state.visited.add(roomId);
+  }
+
+  /**
+   * Clears exploration for a new map and marks the entrance as visited.
+   * The map then shows visited rooms plus rooms you can see through their doors.
+   */
+  function beginExploration(state) {
+    state.visited = new Set();
+    if (state.map) markVisited(state, state.map.current);
   }
 
   /** Current room object on the active map. */
@@ -129,18 +146,34 @@
     return "Firehouse";
   }
 
-  /** Room list shaped for the SVG map view. */
+  /**
+   * Room list for the SVG map.
+   * Only visited rooms and rooms you can see from them (one door away).
+   * Unvisited rooms you have only seen through a door stay unlabeled.
+   */
   function uiRooms(state) {
     if (!state.map) return [];
-    return Object.values(state.map.rooms).map((r) => ({
-      id: r.id,
-      name: r.name,
-      onFire: !!r.onFire,
-      people: state.people[r.id] || 0,
-      exits: r.exits,
-      x: r.x,
-      y: r.y,
-    }));
+    const visited = state.visited || new Set();
+    const visible = new Set(visited);
+    for (const id of visited) {
+      const room = state.map.rooms[id];
+      if (!room) continue;
+      for (const next of Object.values(room.exits || {})) visible.add(next);
+    }
+    return [...visible].map((id) => {
+      const r = state.map.rooms[id];
+      const known = visited.has(id);
+      return {
+        id: r.id,
+        name: known ? r.name : "?",
+        onFire: known ? !!r.onFire : false,
+        people: known ? state.people[r.id] || 0 : 0,
+        exits: r.exits,
+        x: r.x,
+        y: r.y,
+        visited: known,
+      };
+    });
   }
 
   /** Appends a line to the on-screen log. */
@@ -198,6 +231,7 @@
     state.screen = "menu";
     state.map = null;
     state.people = {};
+    state.visited = new Set();
     state.log = [];
     pushLog(state, "FIRE HOUSE");
     pushLog(state, "");
@@ -212,6 +246,7 @@
   function showScores(state) {
     state.screen = "scores";
     state.map = null;
+    state.visited = new Set();
     state.log = [];
     pushLog(state, "HIGH SCORES");
     for (const d of Object.values(DIFF)) {
@@ -224,6 +259,7 @@
   function showDifficulty(state) {
     state.screen = "difficulty";
     state.map = null;
+    state.visited = new Set();
     state.log = [];
     pushLog(state, "Select difficulty: easy, normal, hard");
   }
@@ -237,6 +273,7 @@
     state.map = Maps().cloneMap(Maps().buildStation());
     state.people = {};
     state.screen = "station";
+    beginExploration(state);
     state.log = [];
     pushLog(state, `Shift started. Difficulty: ${diff.label}. Time remaining: ${state.time} min.`);
     pushLog(state, "Find your gear in the firehouse before you embark.");
@@ -253,6 +290,7 @@
     state.sceneTime = state.diff.scene;
     state.callsDone += 1;
     state.screen = "mission";
+    beginExploration(state);
     state.log = [];
     pushLog(state, "!!!DISPATCH CALL!!!", "alert");
     pushLog(state, "Structure: " + state.layoutName);
@@ -266,6 +304,7 @@
     state.map = Maps().cloneMap(Maps().buildEndStation());
     state.people = {};
     state.screen = "end";
+    beginExploration(state);
     state.log = [];
     pushLog(state, "!!!RADIO CALL!!!", "alert");
     pushLog(state, "The firehouse is on fire! Return to the station and make sure every room is out.");
@@ -355,6 +394,7 @@
         if (!cur(state).exits[dir]) pushLog(state, "You cannot go that way.");
         else {
           state.map.current = cur(state).exits[dir];
+          markVisited(state, state.map.current);
           lookStation(state);
         }
       } else if (command.startsWith("take ") || command.startsWith("get ") || command.startsWith("grab ")) {
@@ -395,6 +435,7 @@
         if (!cur(state).exits[dir]) pushLog(state, "You cannot go that way.");
         else {
           state.map.current = cur(state).exits[dir];
+          markVisited(state, state.map.current);
           lookMission(state);
         }
       } else if (command === "rescue") {
@@ -436,6 +477,7 @@
         if (!cur(state).exits[dir]) pushLog(state, "You cannot go that way.");
         else {
           state.map.current = cur(state).exits[dir];
+          markVisited(state, state.map.current);
           lookEnd(state);
         }
       } else if (command === "douse") {
