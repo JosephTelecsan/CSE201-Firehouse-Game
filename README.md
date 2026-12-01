@@ -19,7 +19,6 @@ This is the main project — all game rules live in `src/firehouse/`.
 ## Play on the web / Vercel
 
 `web/index.html` is a small browser demo of the same loop (map + buttons).
-It runs entirely in the browser, so a Vercel deploy of this repo is playable
-from the link with no Java server.
+It runs entirely in the browser, so you can play the game at:
 
-Locally: open `web/index.html` in a browser, or deploy the repo to Vercel.
+https://cse201firehousegame.vercel.app/
