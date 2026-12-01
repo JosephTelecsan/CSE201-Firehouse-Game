@@ -552,23 +552,90 @@
       minX = Math.min(minX, p.x); minY = Math.min(minY, p.y);
       maxX = Math.max(maxX, p.x); maxY = Math.max(maxY, p.y);
     }
+    // Extra cell of room for routed elbow links that step outside the node bbox.
+    minX -= 1; minY -= 1; maxX += 1; maxY += 1;
     const pad = 40, cell = 70;
     const width = Math.max(1, maxX - minX) * cell + pad * 2;
     const height = Math.max(1, maxY - minY) * cell + pad * 2;
     mapEl.setAttribute("viewBox", `0 0 ${width} ${height}`);
     const xy = (id) => ({ x: pad + (pos[id].x - minX) * cell, y: pad + (pos[id].y - minY) * cell });
 
+    function distToSegment(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1;
+      const dy = y2 - y1;
+      if (dx === 0 && dy === 0) return Math.hypot(px - x1, py - y1);
+      const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / (dx * dx + dy * dy)));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
+    function segmentClear(x1, y1, x2, y2, aId, bId) {
+      for (const r of rooms) {
+        if (r.id === aId || r.id === bId || !pos[r.id]) continue;
+        const p = pos[r.id];
+        if (distToSegment(p.x, p.y, x1, y1, x2, y2) < 0.45) return false;
+      }
+      return true;
+    }
+
+    /** Only draw real exits; route around other rooms so long links aren't misleading. */
+    function drawExitLink(aId, bId) {
+      if (!pos[aId] || !pos[bId]) return;
+      const aRoom = byId[aId];
+      const bRoom = byId[bId];
+      const linked = !!(aRoom && aRoom.exits && Object.values(aRoom.exits).includes(bId))
+        || !!(bRoom && bRoom.exits && Object.values(bRoom.exits).includes(aId));
+      if (!linked) return;
+
+      const pa = pos[aId];
+      const pb = pos[bId];
+      const a = xy(aId);
+      const b = xy(bId);
+      let points;
+
+      if (segmentClear(pa.x, pa.y, pb.x, pb.y, aId, bId)) {
+        points = `${a.x},${a.y} ${b.x},${b.y}`;
+      } else {
+        const corner1 = { x: pb.x, y: pa.y };
+        const corner2 = { x: pa.x, y: pb.y };
+        const c1ok = segmentClear(pa.x, pa.y, corner1.x, corner1.y, aId, bId)
+          && segmentClear(corner1.x, corner1.y, pb.x, pb.y, aId, bId);
+        const c2ok = segmentClear(pa.x, pa.y, corner2.x, corner2.y, aId, bId)
+          && segmentClear(corner2.x, corner2.y, pb.x, pb.y, aId, bId);
+        let mid;
+        if (c1ok) mid = corner1;
+        else if (c2ok) mid = corner2;
+        else {
+          // Nudge the elbow off the row/col so it clears crowded centers.
+          mid = { x: Math.round((pa.x + pb.x) / 2), y: Math.min(pa.y, pb.y) - 1 };
+          if (!segmentClear(pa.x, pa.y, mid.x, mid.y, aId, bId)
+            || !segmentClear(mid.x, mid.y, pb.x, pb.y, aId, bId)) {
+            mid = { x: Math.max(pa.x, pb.x) + 1, y: Math.round((pa.y + pb.y) / 2) };
+          }
+        }
+        const m = {
+          x: pad + (mid.x - minX) * cell,
+          y: pad + (mid.y - minY) * cell,
+        };
+        points = `${a.x},${a.y} ${m.x},${m.y} ${b.x},${b.y}`;
+      }
+
+      const poly = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+      poly.setAttribute("points", points);
+      poly.setAttribute("fill", "none");
+      poly.setAttribute("stroke", "#7a2a18");
+      poly.setAttribute("stroke-width", "3");
+      poly.setAttribute("stroke-linecap", "round");
+      poly.setAttribute("stroke-linejoin", "round");
+      mapEl.appendChild(poly);
+    }
+
+    const drawn = new Set();
     for (const room of rooms) {
-      if (!pos[room.id]) continue;
-      const a = xy(room.id);
       for (const next of Object.values(room.exits || {})) {
-        if (!pos[next] || room.id > next) continue;
-        const b = xy(next);
-        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-        line.setAttribute("x1", a.x); line.setAttribute("y1", a.y);
-        line.setAttribute("x2", b.x); line.setAttribute("y2", b.y);
-        line.setAttribute("stroke", "#7a2a18"); line.setAttribute("stroke-width", "3");
-        mapEl.appendChild(line);
+        const key = room.id < next ? room.id + "::" + next : next + "::" + room.id;
+        if (drawn.has(key)) continue;
+        drawn.add(key);
+        drawExitLink(room.id, next);
       }
     }
     for (const room of rooms) {
